@@ -1,9 +1,9 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { PrimeModule } from './shared/prime/prime-module';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [PrimeModule],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
