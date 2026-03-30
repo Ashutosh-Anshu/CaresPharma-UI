@@ -48,16 +48,18 @@
 
     // MOBILE & TABLET: Circle Icon
     @media (max-width: 991px) {
-        width: 50px;
-        height: 50px;
+        right: 60px !important; // Final safety distance to prevent clipping
+        width: 65px !important; // Slightly larger for better visibility
+        height: 65px !important;
         border-radius: 50% !important;
-        right: 15px;
         padding: 0 !important;
         display: flex;
         align-items: center;
         justify-content: center;
-        border: none;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        border: 4px solid rgba(255, 255, 255, 0.95) !important;
+        box-shadow: 0 15px 45px rgba(0, 0, 0, 0.6) !important;
+        z-index: 10001 !important;
+        animation: pulseGlow 2s infinite;
 
         .tab-content {
             writing-mode: horizontal-tb;
@@ -73,6 +75,21 @@
                 display: none; // Hide text on mobile
             }
         }
+    }
+}
+
+@keyframes pulseGlow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(25, 182, 230, 0.7);
+        transform: scale(1);
+    }
+    70% {
+        box-shadow: 0 0 0 12px rgba(25, 182, 230, 0);
+        transform: scale(1.05);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(25, 182, 230, 0);
+        transform: scale(1);
     }
 }
 
