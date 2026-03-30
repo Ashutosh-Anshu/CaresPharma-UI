@@ -9,7 +9,9 @@
         <p class="page-subtitle">Generate, view and manage your invoices</p>
       </div>
       <p-button label="Generate Invoice" icon="pi pi-plus" (onClick)="goToGenerateInvoice()"
-        styleClass="generate-btn">
+        styleClass="generate-btn"
+        [disabled]="!hasStores()"
+        [pTooltip]="!hasStores() ? 'Add a store in your Dashboard first' : ''">
       </p-button>
     </div>
 

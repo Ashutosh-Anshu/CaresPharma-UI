@@ -6,6 +6,7 @@ import { GenericGridComponent, GridColumn, GridAction } from '../../shared/compo
 import { GenerateInvoiceComponent } from './generate-invoice/generate-invoice.component';
 import { COMMON_GRID_ACTIONS } from '../../core/constants/grid-action-items';
 import { InvoiceService } from '../../core/services/invoice/invoice.service';
+import { StoreService } from '../../core/services/store/store.service';
 import { ToastService } from '../../core/services/notification/toast.service';
 import { Invoice } from '../../core/models/invoice/invoice.model';
 
@@ -19,10 +20,12 @@ import { Invoice } from '../../core/models/invoice/invoice.model';
 export class InvoiceManagementComponent implements OnInit {
   private router = inject(Router);
   private invoiceService = inject(InvoiceService);
+  private storeService = inject(StoreService);
   private toastService = inject(ToastService);
 
   invoices = signal<Invoice[]>([]);
   loading = signal(false);
+  hasStores = signal(false);
   activeInvoiceId = signal<string | null>(null);
   activeAction = signal<'download' | 'print' | null>(null);
 
@@ -43,7 +46,26 @@ export class InvoiceManagementComponent implements OnInit {
   ];
 
   ngOnInit(): void {
-    this.loadInvoices();
+    this.checkStoresAndLoadData();
+  }
+
+  checkStoresAndLoadData(): void {
+    this.loading.set(true);
+    this.storeService.getMyStores().subscribe({
+      next: (res) => {
+        if (res.succeeded && res.data && res.data.length > 0) {
+          this.hasStores.set(true);
+        } else {
+          this.hasStores.set(false);
+        }
+        // Proceed to load invoices whether stores exist or not
+        this.loadInvoices();
+      },
+      error: () => {
+        this.loading.set(false);
+        this.loadInvoices();
+      }
+    });
   }
 
   loadInvoices(): void {
