@@ -2,8 +2,11 @@
     background: var(--background-primary);
     border-radius: 12px;
     box-shadow: var(--shadow-small);
-    overflow: hidden;
+    overflow-x: auto; // Allow horizontal scrolling of table content
+    overflow-y: hidden;
+    max-width: 100%;
     border: 1px solid var(--border-color);
+    -webkit-overflow-scrolling: touch;
 }
 
 ::ng-deep .custom-table {
