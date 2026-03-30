@@ -59,12 +59,12 @@
         <i class="pi" [ngClass]="isDarkMode() ? 'pi-sun' : 'pi-moon'"></i>
       </button>
 
-      <!-- Hamburger — mobile/tablet only -->
+      <!-- Hamburger — mobile/tablet ONLY for guest routes -->
       @if (!isAuthenticated()) {
         <div class="hamburger mobile-only" (click)="toggleMobileMenu()" [class.active]="mobileMenuOpen">
           <div class="bar"></div>
-          <div class="bar"></div>
-          <div class="bar"></div>
+          <div class="bar :nth-child(2)"></div>
+          <div class="bar :nth-child(3)"></div>
         </div>
       }
     </div>

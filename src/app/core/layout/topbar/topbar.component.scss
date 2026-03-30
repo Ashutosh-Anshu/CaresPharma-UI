@@ -347,6 +347,11 @@
 
     @media (max-width: 1100px) {
         display: flex !important;
+
+        // Force hide if authenticated (user wants left-side sidebar toggle only)
+        .topbar.auth-mode & {
+            display: none !important;
+        }
     }
 
     
