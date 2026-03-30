@@ -60,16 +60,19 @@
       </button>
 
       <!-- Hamburger — mobile/tablet only -->
-      <div class="hamburger mobile-only" [class.hidden]="isAuthenticated()" (click)="toggleMobileMenu()" [class.active]="mobileMenuOpen">
-        <div class="bar"></div>
-        <div class="bar"></div>
-        <div class="bar"></div>
-      </div>
+      @if (!isAuthenticated()) {
+        <div class="hamburger mobile-only" (click)="toggleMobileMenu()" [class.active]="mobileMenuOpen">
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+        </div>
+      }
     </div>
   </div>
 
   <!-- Mobile Dropdown Menu -->
-  <div class="mobile-menu mobile-only" [class.open]="mobileMenuOpen" [class.hidden]="isAuthenticated()">
+  @if (!isAuthenticated()) {
+    <div class="mobile-menu mobile-only" [class.open]="mobileMenuOpen">
     <nav class="mobile-nav">
       <a routerLink="/" class="mobile-nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="closeMobileMenu()">
         <i class="pi pi-home"></i> Home
@@ -84,7 +87,7 @@
         <i class="pi pi-info-circle"></i> About Us
       </a>
     </nav>
-    <div class="mobile-theme-toggle" (click)="toggleTheme()">
+    <div class="mobile-theme-toggle" (click)="toggleTheme(); closeMobileMenu()">
       <i class="pi" [ngClass]="isDarkMode() ? 'pi-sun' : 'pi-moon'"></i>
       <span>{{ isDarkMode() ? 'Switch to Light' : 'Switch to Dark' }}</span>
     </div>
@@ -93,7 +96,10 @@
       <p-button label="Get Started" (onClick)="navigateToOwnerRegistration(); closeMobileMenu()" class="solid-btn-pill mobile-full"></p-button>
     </div>
   </div>
+}
 </div>
 
 <!-- Backdrop to close menu when clicking outside -->
-<div class="mobile-backdrop" [class.visible]="mobileMenuOpen && !isAuthenticated()" (click)="closeMobileMenu()"></div>
+@if (mobileMenuOpen && !isAuthenticated()) {
+  <div class="mobile-backdrop visible" (click)="closeMobileMenu()"></div>
+}

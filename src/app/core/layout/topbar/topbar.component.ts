@@ -111,4 +111,19 @@ export class TopbarComponent {
         console.log('Opening notifications...');
         // logic for overlay or routing
     }
+
+    /**
+     * Auto-close mobile menu when clicking outside of it.
+     */
+    @HostListener('document:click', ['$event'])
+    onDocumentClick(event: MouseEvent) {
+        if (!this.mobileMenuOpen) return;
+
+        const target = event.target as HTMLElement;
+        const isClickInside = target.closest('.hamburger') || target.closest('.mobile-menu');
+
+        if (!isClickInside) {
+            this.closeMobileMenu();
+        }
+    }
 }
