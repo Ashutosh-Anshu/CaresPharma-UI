@@ -56,6 +56,14 @@
 
     svg {
       height: auto;
+      
+      .logo-text-primary {
+        fill: #ffffff;
+        
+        .main-footer.mini & {
+          fill: var(--text-primary);
+        }
+      }
     }
   }
 

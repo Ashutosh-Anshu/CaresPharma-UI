@@ -1,180 +1,156 @@
-import { Component, HostListener, signal, ViewChild, ElementRef, AfterViewChecked, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, HostListener, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PrimematerialModule } from '../../primematerial.module';
-import { AuthService } from '../../services/auth.service';
-
-interface ChatMessage {
-    text: string;
-    sender: 'user' | 'assistant';
-    time: string;
-    status?: 'sent' | 'delivered' | 'read';
-}
+import { FormsModule } from '@angular/forms';
+import { ThemeService } from '../../services/theme.service';
+import { trigger, transition, style, animate, state } from '@angular/animations';
 
 @Component({
     selector: 'app-support-tab',
     standalone: true,
-    imports: [CommonModule, PrimematerialModule],
+    imports: [CommonModule, FormsModule],
     templateUrl: './support-tab.component.html',
-    styleUrl: './support-tab.component.scss'
+    styleUrls: ['./support-tab.component.scss'],
+    animations: [
+        trigger('slideInOut', [
+            transition(':enter', [
+                style({ transform: 'translateX(100%)', opacity: 0 }),
+                animate('300ms cubic-bezier(0.4, 0, 0.2, 1)', style({ transform: 'translateX(0)', opacity: 1 }))
+            ]),
+            transition(':leave', [
+                animate('250ms cubic-bezier(0.4, 0, 0.2, 1)', style({ transform: 'translateX(100%)', opacity: 0 }))
+            ])
+        ]),
+        trigger('fadeVertical', [
+            transition(':enter', [
+                style({ opacity: 0, transform: 'translateY(10px)' }),
+                animate('200ms ease-out', style({ opacity: 1, transform: 'translateY(0)' }))
+            ])
+        ])
+    ]
 })
-export class SupportTabComponent implements AfterViewChecked {
-    private authService = inject(AuthService);
-    @ViewChild('scrollMe') private myScrollContainer!: ElementRef;
-
-    public y = 300;
-    public isDragging = false;
-    public showChat = signal(false);
-    public isTyping = signal(false);
-    public userInput = signal('');
-
-    public messages = signal<ChatMessage[]>([
-        {
-            text: "Hello! I'm your CaresPharma Solutions assistant. How can I help you today?",
-            sender: 'assistant',
-            time: this.getCurrentTime()
-        }
+export class SupportTabComponent implements OnInit, OnDestroy {
+    private themeService = inject(ThemeService);
+    
+    showChat = signal(false);
+    messages = signal<{ text: string, sender: 'user' | 'bot', time: Date }[]>([
+        { text: 'Hi! How can we help you today?', sender: 'bot', time: new Date() }
     ]);
+    newMessage = '';
+    
+    // Dragging state
+    isDragging = false;
+    y = 300; // default top position
+    startY = 0;
+    startTop = 0;
+    hasDragged = false;
+    dragThreshold = 5;
 
-    private startY = 0;
-    private startTop = 0;
-    private clickTime = 0;
-
-    private readonly REPLY_MAP: Record<string, string> = {
-        'billing': "Our billing dashboard allows you to track sales, generate invoices, and manage taxes in real-time. Would you like a tour?",
-        'inventory': "The Inventory module helps you manage medicine batches, expiry dates, and stock levels effortlessly.",
-        'stock': "You can set low-stock alerts in the Inventory settings to never run out of essential medicines.",
-        'pricing': "We offer various subscription plans tailored for small to large pharmacies. Check the 'Our Plans' page for details.",
-        'help': "I can assist you with Billing, Inventory, or account settings. Just mention the module name!",
-        'hello': "Hi there! How can I assist you with CaresPharma Solutions today?",
-        'hi': "Hello! Ready to manage your pharmacy today? How can I help?",
-    };
-
-    ngAfterViewChecked() {
-        this.scrollToBottom();
+    ngOnInit() {
+        // Initial y position adjusted for mobile
+        if (window.innerWidth <= 991) {
+            this.y = window.innerHeight - 100;
+        }
     }
 
-    scrollToBottom(): void {
-        try {
-            if (this.myScrollContainer) {
-                this.myScrollContainer.nativeElement.scrollTop = this.myScrollContainer.nativeElement.scrollHeight;
-            }
-        } catch (err) { }
+    ngOnDestroy() {}
+
+    toggleChat() {
+        if (!this.hasDragged) {
+            this.showChat.update(v => !v);
+        }
     }
 
-    getCurrentTime(): string {
-        return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    sendMessage() {
+        if (this.newMessage.trim()) {
+            this.messages.update(msgs => [...msgs, {
+                text: this.newMessage,
+                sender: 'user',
+                time: new Date()
+            }]);
+            
+            const reply = this.newMessage;
+            this.newMessage = '';
+            
+            // Auto-reply
+            setTimeout(() => {
+                this.messages.update(msgs => [...msgs, {
+                    text: `Thanks for your message: "${reply}". A support agent will connect with you shortly.`,
+                    sender: 'bot',
+                    time: new Date()
+                }]);
+            }, 1000);
+        }
     }
 
-    onSendMessage() {
-        const text = this.userInput().trim();
-        if (!text) return;
-
-        // 1. Add User Message
-        const userMsg: ChatMessage = {
-            text: text,
-            sender: 'user',
-            time: this.getCurrentTime(),
-            status: 'read'
-        };
-        this.messages.update(prev => [...prev, userMsg]);
-        this.userInput.set('');
-
-        // 2. Trigger Auto-Reply
-        this.generateAutoReply(text);
+    isDarkMode() {
+        return this.themeService.isDarkMode();
     }
 
-    private generateAutoReply(query: string) {
-        this.isTyping.set(true);
-
-        // Simulate thinking delay
-        setTimeout(() => {
-            const lowerQuery = query.toLowerCase();
-            let replyText = "I'm still learning! Let me look into that for you, or feel free to ask about Billing or Inventory.";
-
-            // Find match in keyword map
-            for (const key in this.REPLY_MAP) {
-                if (lowerQuery.includes(key)) {
-                    replyText = this.REPLY_MAP[key];
-                    break;
-                }
-            }
-
-            const assistantMsg: ChatMessage = {
-                text: replyText,
-                sender: 'assistant',
-                time: this.getCurrentTime()
-            };
-
-            this.messages.update(prev => [...prev, assistantMsg]);
-            this.isTyping.set(false);
-        }, 1500);
-    }
-
-    isMobile() {
-        return typeof window !== 'undefined' && window.innerWidth <= 991;
-    }
-
-    // MOUSE EVENTS
+    // --- Drag Logic ---
+    @HostListener('mousedown', ['$event'])
     onMouseDown(event: MouseEvent) {
-        this.initDrag(event.clientY);
-        this.clickTime = Date.now();
-        event.stopPropagation();
+        if (this.showChat()) return;
+        this.startDragging(event.clientY);
     }
 
     @HostListener('document:mousemove', ['$event'])
     onMouseMove(event: MouseEvent) {
-        this.drag(event.clientY);
+        if (this.isDragging) {
+            this.drag(event.clientY);
+        }
     }
 
     @HostListener('document:mouseup')
     onMouseUp() {
-        this.endDrag();
+        this.stopDragging();
     }
 
-    // TOUCH EVENTS
+    // Touch Support
     @HostListener('touchstart', ['$event'])
     onTouchStart(event: TouchEvent) {
-        this.initDrag(event.touches[0].clientY);
-        this.clickTime = Date.now();
+        if (this.showChat()) return;
+        this.startDragging(event.touches[0].clientY);
     }
 
     @HostListener('document:touchmove', ['$event'])
     onTouchMove(event: TouchEvent) {
         if (this.isDragging) {
             this.drag(event.touches[0].clientY);
-            event.preventDefault();
+            if (event.cancelable) event.preventDefault();
         }
     }
 
     @HostListener('document:touchend')
     onTouchEnd() {
-        this.endDrag();
+        this.stopDragging();
     }
 
-    private initDrag(clientY: number) {
+    private startDragging(clientY: number) {
         this.isDragging = true;
         this.startY = clientY;
         this.startTop = this.y;
+        this.hasDragged = false;
     }
 
     private drag(clientY: number) {
         if (!this.isDragging) return;
+        
         const deltaY = clientY - this.startY;
-        const maxY = typeof window !== 'undefined' ? window.innerHeight - 100 : 500;
+        if (Math.abs(deltaY) > this.dragThreshold) {
+            this.hasDragged = true;
+        }
+
+        const maxY = window.innerHeight - 100;
         this.y = Math.max(80, Math.min(maxY, this.startTop + deltaY));
     }
 
-    private endDrag() {
+    private stopDragging() {
         this.isDragging = false;
-    }
-
-    trackByFn(index: number, item: any) {
-        return index;
-    }
-
-    toggleChat(event: MouseEvent | TouchEvent) {
-        if (Date.now() - this.clickTime < 250) {
-            this.showChat.set(true);
-        }
+        // Small delay to allow click event to detect hasDragged correctly if needed
+        setTimeout(() => {
+            if (!this.isDragging) {
+                // Keep hasDragged true for a tiny bit to prevent accidental toggle
+            }
+        }, 50);
     }
 }
