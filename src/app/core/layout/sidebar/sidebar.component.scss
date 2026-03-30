@@ -107,22 +107,28 @@
             width: 100%;
             transition: all 0.3s ease;
 
-            .logo-circle {
-                width: 42px;
-                height: 42px;
-                background: #ffffff;
-                border-radius: 50%; // Keep it circular as before
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-                flex-shrink: 0;
+                .logo-circle {
+                    width: 42px;
+                    height: 42px;
+                    background: var(--background-secondary);
+                    border-radius: 12px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+                    flex-shrink: 0;
+                    transition: all 0.3s ease;
 
-                svg {
-                    width: 38px;
-                    height: 38px;
+                    &:hover {
+                        transform: scale(1.05);
+                        box-shadow: 0 6px 16px rgba(25, 182, 230, 0.15);
+                    }
+
+                    .brand-logo-svg {
+                        width: 32px;
+                        height: 32px;
+                    }
                 }
-            }
 
             .brand-name {
                 font-size: 1rem;
