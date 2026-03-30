@@ -34,9 +34,7 @@ export class InvoiceManagementComponent implements OnInit {
     { field: 'billingDate', header: 'Date', type: 'date', sortable: true, width: '120px' },
     { field: 'customerName', header: 'Customer', sortable: true },
     { field: 'grandTotal', header: 'Total', type: 'currency', sortable: true, width: '130px' },
-    { field: 'receivedAmount', header: 'Received', type: 'currency', sortable: true, width: '130px' },
-    { field: 'paymentMode', header: 'Mode', type: 'badge', sortable: true, width: '100px' },
-    { field: 'status', header: 'Status', type: 'status', sortable: true, width: '110px' }
+    { field: 'receivedAmount', header: 'Received', type: 'currency', sortable: true, width: '130px' }
   ];
 
   actions: GridAction[] = [
