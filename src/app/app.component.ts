@@ -12,6 +12,6 @@ import { GlobalLoaderComponent } from './shared/components/global-loader/global-
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
-  title = 'medicares';
+  title = 'carespharma';
 }
 

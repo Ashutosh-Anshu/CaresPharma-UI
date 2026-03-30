@@ -355,7 +355,16 @@
     .bar {
         width: 100%;
         height: 3px;
-        background: #FFFFFF !important; // Force white for visibility on dark header
+        background: #FFFFFF; // Default white for dark background
+        [data-theme='light'] & {
+            background: #000000 !important;
+        }
+        .topbar.scrolled & {
+            background: #000000 !important;
+            [data-theme='dark'] & {
+                background: #FFFFFF !important;
+            }
+        }
         border-radius: 10px;
         transition: 0.3s;
     }

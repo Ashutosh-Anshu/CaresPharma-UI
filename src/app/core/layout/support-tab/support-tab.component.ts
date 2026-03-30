@@ -29,7 +29,7 @@ export class SupportTabComponent implements AfterViewChecked {
 
     public messages = signal<ChatMessage[]>([
         {
-            text: "Hello! I'm your Medicares Solutions assistant. How can I help you today?",
+            text: "Hello! I'm your CaresPharma Solutions assistant. How can I help you today?",
             sender: 'assistant',
             time: this.getCurrentTime()
         }
@@ -45,7 +45,7 @@ export class SupportTabComponent implements AfterViewChecked {
         'stock': "You can set low-stock alerts in the Inventory settings to never run out of essential medicines.",
         'pricing': "We offer various subscription plans tailored for small to large pharmacies. Check the 'Our Plans' page for details.",
         'help': "I can assist you with Billing, Inventory, or account settings. Just mention the module name!",
-        'hello': "Hi there! How can I assist you with Medicares Solutions today?",
+        'hello': "Hi there! How can I assist you with CaresPharma Solutions today?",
         'hi': "Hello! Ready to manage your pharmacy today? How can I help?",
     };
 

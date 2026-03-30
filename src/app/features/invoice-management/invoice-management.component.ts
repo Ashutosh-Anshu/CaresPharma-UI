@@ -125,7 +125,7 @@ export class InvoiceManagementComponent implements OnInit {
       `Payment: ${invoice.paymentMode}`,
       ``,
       `Thank you for your business!`,
-      `_Powered by Medicares_`
+      `_Powered by CaresPharma_`
     ].join('\n');
 
     const phone = invoice.customerContact?.replace(/\D/g, '') || '';

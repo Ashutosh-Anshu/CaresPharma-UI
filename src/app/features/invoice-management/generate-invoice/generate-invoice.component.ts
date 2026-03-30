@@ -268,7 +268,7 @@ export class GenerateInvoiceComponent implements OnInit {
     if (this.existingInvoice()?.storeName) return this.existingInvoice()!.storeName!;
     const selId = this.selectedStoreId()?.toLowerCase();
     const s = this.stores().find(s => s?.id?.toLowerCase() === selId);
-    return s?.name || this.cachedStore()?.name || 'Medicares';
+    return s?.name || this.cachedStore()?.name || 'CaresPharma';
   }
 
   getStoreAddress(): string {
