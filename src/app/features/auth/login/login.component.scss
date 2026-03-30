@@ -234,15 +234,24 @@ $green: #10B981;
   border-radius: 10px;
   font-size: 0.92rem;
   background: var(--background-primary);
-  color: var(--text-primary);
+  color: #000000 !important;
+  font-weight: 500;
   transition: all 0.2s;
 
   &:focus {
     outline: none;
     border-color: $cyan;
-    box-shadow: 0 0 0 3px rgba($cyan, 0.08);
+    box-shadow: 0 0 0 3px rgba($cyan, 0.1);
   }
+}
 
+// Higher specificity override for dark theme
+[data-theme='dark'] .form-input {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+.form-input {
   &:hover:not(:focus) {
     border-color: rgba($cyan, 0.35);
   }
@@ -269,18 +278,27 @@ $green: #10B981;
     border-radius: 10px !important;
     font-size: 0.92rem !important;
     background: var(--background-primary) !important;
-    color: var(--text-primary) !important;
+    color: #000000 !important;
+    font-weight: 500 !important;
     transition: all 0.2s !important;
 
     &:focus {
       outline: none !important;
       border-color: $cyan !important;
-      box-shadow: 0 0 0 3px rgba($cyan, 0.08) !important;
+      box-shadow: 0 0 0 3px rgba($cyan, 0.1) !important;
     }
+  }
+}
 
-    &:hover:not(:focus) {
-      border-color: rgba($cyan, 0.35) !important;
-    }
+// Higher specificity override for dark theme passwords
+[data-theme='dark'] .custom-password .p-inputtext {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+::ng-deep .custom-password .p-inputtext {
+  &:hover:not(:focus) {
+    border-color: rgba($cyan, 0.35) !important;
   }
 }
 
