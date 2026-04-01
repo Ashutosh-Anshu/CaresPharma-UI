@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "medicares": {
+    "carespharma": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -13,7 +13,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/medicares",
+            "outputPath": "dist/carespharma",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
@@ -72,10 +72,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "medicares:build:production"
+              "buildTarget": "carespharma:build:production"
             },
             "development": {
-              "buildTarget": "medicares:build:development"
+              "buildTarget": "carespharma:build:development"
             }
           },
           "defaultConfiguration": "development"

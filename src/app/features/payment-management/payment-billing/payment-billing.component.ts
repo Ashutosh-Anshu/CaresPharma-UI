@@ -117,9 +117,10 @@ export class PaymentBillingComponent implements OnInit {
       key: keyId,
       amount: Math.round(amount * 100),
       currency: currency,
-      name: 'Medicares Solutions',
+      name: 'CaresPharma',
       description: `Plan: ${planName} | Total: ${currency} ${amount.toFixed(2)}`,
-      image: 'assets/images/favIcon.png',
+      // Razorpay requires an absolute URL for the logo
+      image: `${window.location.origin}/assets/images/carespharma-badge.svg`,
       order_id: orderId,
       handler: (response: any) => {
         this.verifyPayment(response.razorpay_payment_id, response.razorpay_order_id, response.razorpay_signature);
@@ -131,10 +132,10 @@ export class PaymentBillingComponent implements OnInit {
       },
       notes: {
         plan_name: planName,
-        payment_origin: 'Medicares Web Checkout'
+        payment_origin: 'CaresPharma Web Checkout'
       },
       theme: {
-        color: '#0e7490'
+        color: '#00bcd4' // Standardize the primary cyan color for Razorpay (matching your app theme)
       }
     };
 
