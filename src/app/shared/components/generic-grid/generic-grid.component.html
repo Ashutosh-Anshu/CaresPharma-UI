@@ -5,64 +5,82 @@
         [rowsPerPageOptions]="[5, 10, 25, 50]">
         <ng-template pTemplate="header" let-columns>
             <tr>
-                <th *ngFor="let col of columns" [pSortableColumn]="col.field" [style.width]="col.width">
-                    <div class="flex items-center gap-2">
-                        {{ col.header }}
-                        <p-sortIcon *ngIf="col.sortable !== false" [field]="col.field"></p-sortIcon>
-                    </div>
-                </th>
-                <th *ngIf="actions && actions.length > 0" class="text-center" style="width: 150px">
-                    Actions
-                </th>
+                @for (col of columns; track col.field) {
+                    <th [pSortableColumn]="col.field" [style.width]="col.width">
+                        <div class="flex items-center gap-2">
+                            {{ col.header }}
+                            @if (col.sortable !== false) {
+                                <p-sortIcon [field]="col.field"></p-sortIcon>
+                            }
+                        </div>
+                    </th>
+                }
+                @if (actions && actions.length > 0) {
+                    <th class="text-center" style="width: 150px">
+                        Actions
+                    </th>
+                }
             </tr>
         </ng-template>
 
         <ng-template pTemplate="body" let-rowData let-columns="columns">
             <tr class="hover-row">
-                <td *ngFor="let col of columns">
-                    <ng-container [ngSwitch]="col.type">
+                @for (col of columns; track col.field) {
+                    <td>
+                        @switch (col.type) {
+                            @case ('date') {
+                                <span class="text-sm font-medium">
+                                    {{ rowData[col.field] | date:'mediumDate' }}
+                                </span>
+                            }
+                            @case ('currency') {
+                                <span class="text-sm font-bold text-primary">
+                                    {{ rowData[col.field] | currency:'INR':'symbol' }}
+                                </span>
+                            }
+                            @case ('status') {
+                                <p-tag [value]="rowData[col.field]"
+                                    [severity]="getStatusSeverity(rowData[col.field])">
+                                </p-tag>
+                            }
+                            @case ('badge') {
+                                <p-tag [value]="rowData[col.field]" severity="info">
+                                </p-tag>
+                            }
+                            @case ('image') {
+                                <div class="flex justify-center">
+                                    <img [src]="rowData[col.field]" class="w-10 h-10 rounded-full shadow-sm border"
+                                        [alt]="rowData[col.field]" onerror="this.src='assets/images/placeholder-user.png'" />
+                                </div>
+                            }
+                            @case ('boolean') {
+                                <div class="text-center">
+                                    <i class="pi"
+                                        [ngClass]="rowData[col.field] ? 'pi-check-circle text-green-500' : 'pi-times-circle text-red-500'"></i>
+                                </div>
+                            }
+                            @default {
+                                <span class="text-sm">
+                                    {{ rowData[col.field] }}
+                                </span>
+                            }
+                        }
+                    </td>
+                }
 
-                        <span *ngSwitchCase="'date'" class="text-sm font-medium">
-                            {{ rowData[col.field] | date:'mediumDate' }}
-                        </span>
-
-                        <span *ngSwitchCase="'currency'" class="text-sm font-bold text-primary">
-                            {{ rowData[col.field] | currency:'INR':'symbol' }}
-                        </span>
-
-                        <p-tag *ngSwitchCase="'status'" [value]="rowData[col.field]"
-                            [severity]="getStatusSeverity(rowData[col.field])">
-                        </p-tag>
-
-                        <p-tag *ngSwitchCase="'badge'" [value]="rowData[col.field]" severity="info">
-                        </p-tag>
-
-                        <div *ngSwitchCase="'image'" class="flex justify-center">
-                            <img [src]="rowData[col.field]" class="w-10 h-10 rounded-full shadow-sm border"
-                                [alt]="rowData[col.field]" onerror="this.src='assets/images/placeholder-user.png'" />
+                @if (actions && actions.length > 0) {
+                    <td class="text-center">
+                        <div class="flex justify-center gap-2">
+                            @for (action of actions; track action.id) {
+                                <p-button [icon]="action.icon"
+                                    [label]="showActionLabels ? action.label : ''" [severity]="action.severity || 'secondary'"
+                                    [text]="true" [pTooltip]="action.tooltip || action.label" tooltipPosition="top"
+                                    styleClass="action-btn p-button-rounded p-button-sm"
+                                    (click)="onActionClick(action.id, rowData)"></p-button>
+                            }
                         </div>
-
-                        <div *ngSwitchCase="'boolean'" class="text-center">
-                            <i class="pi"
-                                [ngClass]="rowData[col.field] ? 'pi-check-circle text-green-500' : 'pi-times-circle text-red-500'"></i>
-                        </div>
-
-                        <span *ngSwitchDefault class="text-sm">
-                            {{ rowData[col.field] }}
-                        </span>
-
-                    </ng-container>
-                </td>
-
-                <td *ngIf="actions && actions.length > 0" class="text-center">
-                    <div class="flex justify-center gap-2">
-                        <p-button *ngFor="let action of actions" [icon]="action.icon"
-                            [label]="showActionLabels ? action.label : ''" [severity]="action.severity || 'secondary'"
-                            [text]="true" [pTooltip]="action.tooltip || action.label" tooltipPosition="top"
-                            styleClass="action-btn p-button-rounded p-button-sm"
-                            (click)="onActionClick(action.id, rowData)"></p-button>
-                    </div>
-                </td>
+                    </td>
+                }
             </tr>
         </ng-template>
 

@@ -28,6 +28,8 @@ export const MESSAGES = {
     CODE_RESENT: "Verification code resent successfully.",
     CODE_RESEND_FAILED: "Failed to resend code. Please try again.",
     ENTER_CODE: "Please enter the 6-digit code.",
+    MFA_REQUIRED: "MFA code required to proceed",
+    INVALID_MFA: "Invalid MFA code",
   },
   PAYMENT: {
     PLAN_NOT_FOUND: "Plan not found. Please try again or go back to pricing.",
@@ -120,14 +122,85 @@ export const MESSAGES = {
     EXPORT_PDF: "Export PDF",
     EXPORT_EXCEL: "Export Excel",
   },
+  INVOICE_MANAGEMENT: {
+    TITLE: "Invoice Management",
+    SUBTITLE: "Generate, view and manage your invoices",
+    GENERATE_BTN: "Generate Invoice",
+    STORE_REQUIRED_TOOLTIP: "Add a store in your Dashboard first",
+    COLUMNS: {
+      INVOICE_NO: "Invoice #",
+      DATE: "Date",
+      CUSTOMER: "Customer",
+      TOTAL: "Total",
+      RECEIVED: "Received"
+    },
+    ACTIONS: {
+      DOWNLOAD: "Download",
+      DOWNLOAD_TOOLTIP: "Download Invoice PDF",
+      PRINT: "Print",
+      PRINT_TOOLTIP: "Print Invoice",
+      SHARE: "Share",
+      SHARE_TOOLTIP: "Share via WhatsApp"
+    },
+    MESSAGES: {
+      PRINT_STARTED: "Print Started",
+      PRINT_PREPARING: "Preparing invoice for printing...",
+      DOWNLOAD_STARTED: "Download Started",
+      DOWNLOAD_PREPARING: "Preparing invoice PDF..."
+    }
+  },
+  GENERATE_INVOICE: {
+    TITLE: "Generate Invoice",
+    SUBTITLE: "Create a new invoice for your customer",
+    SAVE_PRINT: "Save & Print Bill",
+    ADD_ITEM: "Add Item",
+    ITEM_NAME: "Item Name",
+    HSN: "HSN",
+    RATE: "Rate",
+    QTY: "Qty",
+    DISC: "Disc",
+    TAX: "Tax",
+    TOTAL: "Total",
+    CUSTOMER_NAME: "Customer Name",
+    CUSTOMER_CONTACT: "Customer Contact",
+    PAYMENT_MODE: "Payment Mode",
+    RECEIVED_AMOUNT: "Received Amount",
+    BALANCE_DUE: "Balance Due",
+    GRAND_TOTAL: "Grand Total",
+    MESSAGES: {
+      ITEM_REQUIRED: "Please provide item name and rate.",
+      STORE_REQUIRED: "Please select a store.",
+      CUSTOMER_REQUIRED: "Customer name is required.",
+      EMPTY_CART: "Add at least one item.",
+      GENERATE_SUCCESS: "Invoice generated successfully.",
+      GENERATE_FAILED: "Failed to save invoice. Check if backend is running.",
+      DOWNLOAD_PREPARING: "Preparing your invoice PDF...",
+      DOWNLOAD_SUCCESS: "PDF Downloaded",
+      DOWNLOAD_FAILED: "Failed to download PDF.",
+      PRINT_PREPARING: "Preparing your invoice for print...",
+      PRINT_FAILED: "Failed to prepare print."
+    }
+  },
   COMMON: {
     SAVE: "Save",
     CANCEL: "Cancel",
     DELETE: "Delete",
     EDIT: "Edit",
     VIEW: "View",
-    ACTIONS: "Actions",
     SUCCESS: "Success",
-    ERROR: "Error"
+    ERROR: "Error",
+    PROCESSING: "Processing",
+    ACTION_SUCCESS: "Action performed successfully",
+    ACTION_FAILED: "Action failed",
+    ACTIONS: "Actions",
+    BACK: "Back",
+    STORE: "Store",
+    BILL_TO: "Bill To",
+    TAX_INVOICE: "Tax Invoice",
+    ROUND_OFF: "Round Off",
+    POWERED_BY: "Powered by",
+    DEFAULT_STORE_NAME: "CaresPharma",
+    DEFAULT_PHONE: "+91 00000 00000",
+    DEFAULT_FILE_NAME: "invoice"
   }
 };

@@ -44,6 +44,14 @@ export class ApiService {
     return this.request<T>("DELETE", path, options);
   }
 
+  getBlob(path: string): Observable<Blob> {
+    return this.http.get(this.buildUrl(path), { responseType: 'blob' }).pipe(
+      timeout({
+        each: this.defaultTimeout,
+        with: () => throwError(() => new Error("Request timed out")),
+      })
+    );
+  }
 
   private request<T>(
     method: string,

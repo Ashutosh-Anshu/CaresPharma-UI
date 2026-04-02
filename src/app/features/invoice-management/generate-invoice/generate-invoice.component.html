@@ -6,10 +6,12 @@
 
     <!-- Back Button (hide in print) -->
     <div class="nav-bar no-print">
-      <button pButton icon="pi pi-arrow-left" label="Back" class="p-button-text back-btn" (click)="goBack()"></button>
-      <div class="nav-actions" *ngIf="existingInvoice()">
-        <p-button label="Print Invoice" icon="pi pi-print" styleClass="p-button-outlined print-action-btn" (onClick)="printInvoice()"></p-button>
-      </div>
+      <button pButton icon="pi pi-arrow-left" [label]="messages.COMMON.BACK" class="p-button-text back-btn" (click)="goBack()"></button>
+      @if (existingInvoice()) {
+        <div class="nav-actions">
+          <p-button [label]="messages.INVOICE_MANAGEMENT.ACTIONS.PRINT" icon="pi pi-print" styleClass="p-button-outlined print-action-btn" (onClick)="printInvoice()"></p-button>
+        </div>
+      }
     </div>
 
     <!-- Invoice Card -->
@@ -24,18 +26,22 @@
               <h1 class="company-name">{{ getStoreDisplayName() }}</h1>
             </div>
           </div>
-          <p class="company-detail" *ngIf="getStoreAddress()">{{ getStoreAddress() }}</p>
+          @if (getStoreAddress()) {
+            <p class="company-detail">{{ getStoreAddress() }}</p>
+          }
           <p class="company-detail">Phone: {{ getStorePhone() }}</p>
-          <p class="company-detail" *ngIf="getStoreLicense()">License: {{ getStoreLicense() }}</p>
+          @if (getStoreLicense()) {
+            <p class="company-detail">License: {{ getStoreLicense() }}</p>
+          }
         </div>
         <div class="invoice-meta">
-          <h2 class="invoice-label">TAX INVOICE</h2>
+          <h2 class="invoice-label">{{ messages.COMMON.TAX_INVOICE }}</h2>
           <div class="meta-row">
-            <span class="meta-key">Invoice #</span>
+            <span class="meta-key">{{ messages.INVOICE_MANAGEMENT.COLUMNS.INVOICE_NO }}</span>
             <span class="meta-val">{{ existingInvoice()?.invoiceNumber || 'Draft' }}</span>
           </div>
           <div class="meta-row">
-            <span class="meta-key">Date</span>
+            <span class="meta-key">{{ messages.INVOICE_MANAGEMENT.COLUMNS.DATE }}</span>
             <span class="meta-val">{{ (existingInvoice()?.billingDate || now) | date:'medium' }}</span>
           </div>
         </div>
@@ -45,72 +51,78 @@
 
       <!-- Bill To -->
       <div class="bill-to-section">
-        <h3 class="bill-to-label">Bill To</h3>
+        <h3 class="bill-to-label">{{ messages.COMMON.BILL_TO }}</h3>
 
         <!-- Create Mode -->
-        <div class="bill-to-row" *ngIf="!isViewMode()">
-          <div class="bill-to-field">
-            <label>Store</label>
-            <input pInputText [value]="getStoreDisplayName()" disabled class="field-input" />
+        @if (!isViewMode()) {
+          <div class="bill-to-row">
+            <div class="bill-to-field">
+              <label>{{ messages.COMMON.STORE }}</label>
+              <input pInputText [value]="getStoreDisplayName()" disabled class="field-input" />
+            </div>
+            <div class="bill-to-field">
+              <label>{{ messages.GENERATE_INVOICE.CUSTOMER_NAME }} *</label>
+              <input pInputText [(ngModel)]="customerName" placeholder="Customer name" class="field-input" />
+            </div>
+            <div class="bill-to-field">
+              <label>{{ messages.GENERATE_INVOICE.CUSTOMER_CONTACT }}</label>
+              <input pInputText [(ngModel)]="customerContact" placeholder="Phone / Email" class="field-input" />
+            </div>
           </div>
-          <div class="bill-to-field">
-            <label>Customer Name *</label>
-            <input pInputText [(ngModel)]="customerName" placeholder="Customer name" class="field-input" />
+        } @else {
+          <!-- View Mode - Plain Text -->
+          <div class="bill-to-info">
+            <div class="bill-to-item">
+              <span class="bill-to-key">Customer</span>
+              <span class="bill-to-val">{{ customerName() }}</span>
+            </div>
+            @if (customerContact()) {
+              <div class="bill-to-item">
+                <span class="bill-to-key">Contact</span>
+                <span class="bill-to-val">{{ customerContact() }}</span>
+              </div>
+            }
           </div>
-          <div class="bill-to-field">
-            <label>Contact</label>
-            <input pInputText [(ngModel)]="customerContact" placeholder="Phone / Email" class="field-input" />
-          </div>
-        </div>
-
-        <!-- View Mode - Plain Text -->
-        <div class="bill-to-info" *ngIf="isViewMode()">
-          <div class="bill-to-item">
-            <span class="bill-to-key">Customer</span>
-            <span class="bill-to-val">{{ customerName() }}</span>
-          </div>
-          <div class="bill-to-item" *ngIf="customerContact()">
-            <span class="bill-to-key">Contact</span>
-            <span class="bill-to-val">{{ customerContact() }}</span>
-          </div>
-        </div>
+        }
       </div>
 
       <div class="divider"></div>
 
       <!-- Quick Entry (hide in view mode) -->
-      <div class="entry-section no-print" *ngIf="!isViewMode()">
-        <h3 class="section-title">Add Items</h3>
-        <div class="entry-grid">
-          <div class="entry-field">
-            <label>Item Name *</label>
-            <input pInputText [(ngModel)]="newItem.name" placeholder="Medicine / Product name" />
-          </div>
-          <div class="entry-field">
-            <label>HSN / SAC</label>
-            <input pInputText [(ngModel)]="newItem.hsnCode" placeholder="HSN Code" />
-          </div>
-          <div class="entry-field">
-            <label>Rate</label>
-            <p-inputNumber [(ngModel)]="newItem.rate" mode="currency" currency="INR"></p-inputNumber>
-          </div>
-          <div class="entry-field">
-            <label>Disc %</label>
-            <p-inputNumber [(ngModel)]="newItem.discountPercent" suffix="%"></p-inputNumber>
-          </div>
-          <div class="entry-field">
-            <label>Qty</label>
-            <p-inputNumber [(ngModel)]="newItem.quantity" [showButtons]="true" [min]="1"></p-inputNumber>
-          </div>
-          <div class="entry-field">
-            <label>Tax %</label>
-            <p-inputNumber [(ngModel)]="newItem.taxPercent" suffix="%"></p-inputNumber>
-          </div>
-          <div class="entry-field entry-btn-wrap">
-            <p-button icon="pi pi-plus" label="Add" (onClick)="addItem()" styleClass="add-item-btn"></p-button>
+      @if (!isViewMode()) {
+        <div class="entry-section no-print">
+          <h3 class="section-title">{{ messages.GENERATE_INVOICE.ADD_ITEM }}</h3>
+          <div class="entry-grid">
+            <div class="entry-field">
+              <label>{{ messages.GENERATE_INVOICE.ITEM_NAME }} *</label>
+              <input pInputText [(ngModel)]="newItem.name" placeholder="Medicine / Product name" />
+            </div>
+            <div class="entry-field">
+              <label>{{ messages.GENERATE_INVOICE.HSN }}</label>
+              <input pInputText [(ngModel)]="newItem.hsnCode" placeholder="HSN Code" />
+            </div>
+            <div class="entry-field">
+              <label>{{ messages.GENERATE_INVOICE.RATE }}</label>
+              <p-inputNumber [(ngModel)]="newItem.rate" mode="currency" currency="INR"></p-inputNumber>
+            </div>
+            <div class="entry-field">
+              <label>{{ messages.GENERATE_INVOICE.DISC }} %</label>
+              <p-inputNumber [(ngModel)]="newItem.discountPercent" suffix="%"></p-inputNumber>
+            </div>
+            <div class="entry-field">
+              <label>{{ messages.GENERATE_INVOICE.QTY }}</label>
+              <p-inputNumber [(ngModel)]="newItem.quantity" [showButtons]="true" [min]="1"></p-inputNumber>
+            </div>
+            <div class="entry-field">
+              <label>{{ messages.GENERATE_INVOICE.TAX }} %</label>
+              <p-inputNumber [(ngModel)]="newItem.taxPercent" suffix="%"></p-inputNumber>
+            </div>
+            <div class="entry-field entry-btn-wrap">
+              <p-button icon="pi pi-plus" [label]="messages.COMMON.SAVE" (onClick)="addItem()" styleClass="add-item-btn"></p-button>
+            </div>
           </div>
         </div>
-      </div>
+      }
 
       <!-- Items Table -->
       <div class="items-table">
@@ -118,17 +130,19 @@
           <ng-template pTemplate="header">
             <tr>
               <th style="width:30px">#</th>
-              <th>Item</th>
-              <th>HSN/SAC</th>
-              <th style="background:#f0f2f5 !important; color:#374151 !important; font-weight:700 !important; text-align:center !important;">Qty</th>
-              <th>Rate</th>
-              <th>Disc %</th>
+              <th>{{ messages.GENERATE_INVOICE.ITEM_NAME }}</th>
+              <th>{{ messages.GENERATE_INVOICE.HSN }}</th>
+              <th style="background:#f0f2f5 !important; color:#374151 !important; font-weight:700 !important; text-align:center !important;">{{ messages.GENERATE_INVOICE.QTY }}</th>
+              <th>{{ messages.GENERATE_INVOICE.RATE }}</th>
+              <th>{{ messages.GENERATE_INVOICE.DISC }} %</th>
               <th>Disc Amt</th>
               <th>Taxable</th>
-              <th>Tax %</th>
+              <th>{{ messages.GENERATE_INVOICE.TAX }} %</th>
               <th>Tax Amt</th>
-              <th>Total</th>
-              <th class="no-print" *ngIf="!isViewMode()"></th>
+              <th>{{ messages.GENERATE_INVOICE.TOTAL }}</th>
+              @if (!isViewMode()) {
+                <th class="no-print"></th>
+              }
             </tr>
           </ng-template>
           <ng-template pTemplate="body" let-item let-i="rowIndex">
@@ -144,9 +158,11 @@
               <td>{{ item.taxPercent }}%</td>
               <td>{{ (getItemTotal(item) - getItemTaxableValue(item)) | currency:'INR':'symbol' }}</td>
               <td class="font-bold">{{ getItemTotal(item) | currency:'INR':'symbol' }}</td>
-              <td class="no-print" *ngIf="!isViewMode()">
-                <p-button icon="pi pi-times" severity="danger" [text]="true" (onClick)="removeItem(i)"></p-button>
-              </td>
+              @if (!isViewMode()) {
+                <td class="no-print">
+                  <p-button icon="pi pi-times" severity="danger" [text]="true" (onClick)="removeItem(i)"></p-button>
+                </td>
+              }
             </tr>
           </ng-template>
           <ng-template pTemplate="emptymessage">
@@ -161,41 +177,40 @@
       <div class="summary-section">
         <div class="summary-grid">
           <div class="summary-row">
-            <span>Subtotal</span>
+            <span>{{ messages.BILLING_MANAGEMENT.TOTAL }}</span>
             <span>{{ subTotal() | currency:'INR':'symbol' }}</span>
           </div>
           <div class="summary-row">
-            <span>Discount Total</span>
+            <span>{{ messages.GENERATE_INVOICE.DISC }} Total</span>
             <span class="text-red">-{{ discountTotal() | currency:'INR':'symbol' }}</span>
           </div>
           <div class="summary-row">
-            <span>GST</span>
+            <span>{{ messages.BILLING_MANAGEMENT.TAX }}</span>
             <span>+{{ taxTotal() | currency:'INR':'symbol' }}</span>
           </div>
           <div class="summary-divider"></div>
           <div class="summary-row grand-total">
-            <span>Grand Total</span>
+            <span>{{ messages.GENERATE_INVOICE.GRAND_TOTAL }}</span>
             <span>&#8377;{{ grandTotal() | number:'1.2-2' }}</span>
           </div>
           <div class="summary-row">
-            <span>Round Off</span>
+            <span>{{ messages.COMMON.ROUND_OFF }}</span>
             <span>{{ roundOff() >= 0 ? '+' : '' }}{{ roundOff() | number:'1.2-2' }}</span>
           </div>
           <div class="summary-row">
-            <span>Received Amount</span>
+            <span>{{ messages.GENERATE_INVOICE.RECEIVED_AMOUNT }}</span>
             <span class="font-bold">
-              <ng-container *ngIf="!isViewMode()">
+              @if (!isViewMode()) {
                 <p-inputNumber [(ngModel)]="receivedAmount" mode="currency" currency="INR"
                   [style]="{'width':'130px'}" styleClass="received-input">
                 </p-inputNumber>
-              </ng-container>
-              <ng-container *ngIf="isViewMode()">
+              } @else {
                 {{ receivedAmount() | currency:'INR':'symbol' }}
-              </ng-container>
+              }
             </span>
           </div>
           <div class="summary-row balance-due">
-            <span>Balance Due</span>
+            <span>{{ messages.GENERATE_INVOICE.BALANCE_DUE }}</span>
             <span [class.text-red]="balanceDue() > 0" [class.text-green]="balanceDue() <= 0">
               &#8377;{{ balanceDue() | number:'1.2-2' }}
             </span>
@@ -204,16 +219,18 @@
       </div>
 
       <!-- Actions -->
-      <div class="action-bar no-print" *ngIf="!isViewMode()">
-        <p-button label="Generate & Print Bill" icon="pi pi-print" [loading]="saving()"
-          (onClick)="saveAndPrint()" styleClass="save-btn">
-        </p-button>
-      </div>
+      @if (!isViewMode()) {
+        <div class="action-bar no-print">
+          <p-button [label]="messages.GENERATE_INVOICE.SAVE_PRINT" icon="pi pi-print" [loading]="saving()"
+            (onClick)="saveAndPrint()" styleClass="save-btn">
+          </p-button>
+        </div>
+      }
 
       <!-- Footer -->
       <div class="invoice-footer">
         <div class="footer-divider"></div>
-        <p class="powered-by">Powered by <strong>CaresPharma</strong></p>
+        <p class="powered-by">{{ messages.COMMON.POWERED_BY }} <strong>CaresPharma</strong></p>
       </div>
 
     </div>

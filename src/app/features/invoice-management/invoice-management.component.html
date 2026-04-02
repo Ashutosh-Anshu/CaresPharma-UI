@@ -6,12 +6,12 @@
     <!-- Header -->
     <div class="page-header">
       <div class="header-left">
-        <p class="page-subtitle">Generate, view and manage your invoices</p>
+        <p class="page-subtitle">{{ messages.INVOICE_MANAGEMENT.SUBTITLE }}</p>
       </div>
-      <p-button label="Generate Invoice" icon="pi pi-plus" (onClick)="goToGenerateInvoice()"
+      <p-button [label]="messages.INVOICE_MANAGEMENT.GENERATE_BTN" icon="pi pi-plus" (onClick)="goToGenerateInvoice()"
         styleClass="generate-btn"
         [disabled]="!hasStores()"
-        [pTooltip]="!hasStores() ? 'Add a store in your Dashboard first' : ''">
+        [pTooltip]="!hasStores() ? messages.INVOICE_MANAGEMENT.STORE_REQUIRED_TOOLTIP : ''">
       </p-button>
     </div>
 
@@ -23,13 +23,15 @@
     </div>
 
     <!-- Hidden Action Component for Print/Download -->
-    <div style="position: absolute; top: -10000px; left: -10000px; width: 900px; visibility: visible;" *ngIf="activeInvoiceId()">
-      <app-generate-invoice 
-        [inputInvoiceId]="activeInvoiceId()!" 
-        [silentDownload]="activeAction() === 'download'"
-        [silentPrint]="activeAction() === 'print'"
-        (onDownloadComplete)="onActionComplete($event)">
-      </app-generate-invoice>
-    </div>
+    @if (activeInvoiceId()) {
+      <div style="position: absolute; top: -10000px; left: -10000px; width: 900px; visibility: visible;">
+        <app-generate-invoice 
+          [inputInvoiceId]="activeInvoiceId()!" 
+          [silentDownload]="activeAction() === 'download'"
+          [silentPrint]="activeAction() === 'print'"
+          (onDownloadComplete)="onActionComplete($event)">
+        </app-generate-invoice>
+      </div>
+    }
   </div>
 </div>

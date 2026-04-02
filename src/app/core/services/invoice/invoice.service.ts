@@ -22,4 +22,8 @@ export class InvoiceService {
   getAllInvoices(): Observable<Result<Invoice[]>> {
     return this.api.get<Result<Invoice[]>>(`${this.basePath}/get-all`);
   }
+
+  downloadInvoicePdf(id: string): Observable<Blob> {
+    return this.api.getBlob(`${this.basePath}/${id}/pdf`);
+  }
 }

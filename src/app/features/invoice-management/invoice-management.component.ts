@@ -4,11 +4,11 @@ import { Router } from '@angular/router';
 import { PrimematerialModule } from '../../core/primematerial.module';
 import { GenericGridComponent, GridColumn, GridAction } from '../../shared/components/generic-grid/generic-grid.component';
 import { GenerateInvoiceComponent } from './generate-invoice/generate-invoice.component';
-import { COMMON_GRID_ACTIONS } from '../../core/constants/grid-action-items';
 import { InvoiceService } from '../../core/services/invoice/invoice.service';
 import { StoreService } from '../../core/services/store/store.service';
 import { ToastService } from '../../core/services/notification/toast.service';
 import { Invoice } from '../../core/models/invoice/invoice.model';
+import { MESSAGES } from '../../core/constants/messages.const';
 
 @Component({
   selector: 'app-invoice-management',
@@ -23,6 +23,7 @@ export class InvoiceManagementComponent implements OnInit {
   private storeService = inject(StoreService);
   private toastService = inject(ToastService);
 
+  messages = MESSAGES;
   invoices = signal<Invoice[]>([]);
   loading = signal(false);
   hasStores = signal(false);
@@ -30,17 +31,17 @@ export class InvoiceManagementComponent implements OnInit {
   activeAction = signal<'download' | 'print' | null>(null);
 
   columns: GridColumn[] = [
-    { field: 'invoiceNumber', header: 'Invoice #', sortable: true, width: '140px' },
-    { field: 'billingDate', header: 'Date', type: 'date', sortable: true, width: '120px' },
-    { field: 'customerName', header: 'Customer', sortable: true },
-    { field: 'grandTotal', header: 'Total', type: 'currency', sortable: true, width: '130px' },
-    { field: 'receivedAmount', header: 'Received', type: 'currency', sortable: true, width: '130px' }
+    { field: 'invoiceNumber', header: MESSAGES.INVOICE_MANAGEMENT.COLUMNS.INVOICE_NO, sortable: true, width: '140px' },
+    { field: 'billingDate', header: MESSAGES.INVOICE_MANAGEMENT.COLUMNS.DATE, type: 'date', sortable: true, width: '120px' },
+    { field: 'customerName', header: MESSAGES.INVOICE_MANAGEMENT.COLUMNS.CUSTOMER, sortable: true },
+    { field: 'grandTotal', header: MESSAGES.INVOICE_MANAGEMENT.COLUMNS.TOTAL, type: 'currency', sortable: true, width: '130px' },
+    { field: 'receivedAmount', header: MESSAGES.INVOICE_MANAGEMENT.COLUMNS.RECEIVED, type: 'currency', sortable: true, width: '130px' }
   ];
 
   actions: GridAction[] = [
-    { id: 'download', label: 'Download', icon: 'pi pi-download', severity: 'success', tooltip: 'Download Invoice PDF' },
-    { id: 'print', label: 'Print', icon: 'pi pi-print', severity: 'secondary', tooltip: 'Print Invoice' },
-    { id: 'share', label: 'Share', icon: 'pi pi-whatsapp', severity: 'success', tooltip: 'Share via WhatsApp' }
+    { id: 'download', label: MESSAGES.INVOICE_MANAGEMENT.ACTIONS.DOWNLOAD, icon: 'pi pi-download', severity: 'success', tooltip: MESSAGES.INVOICE_MANAGEMENT.ACTIONS.DOWNLOAD_TOOLTIP },
+    { id: 'print', label: MESSAGES.INVOICE_MANAGEMENT.ACTIONS.PRINT, icon: 'pi pi-print', severity: 'secondary', tooltip: MESSAGES.INVOICE_MANAGEMENT.ACTIONS.PRINT_TOOLTIP },
+    { id: 'share', label: MESSAGES.INVOICE_MANAGEMENT.ACTIONS.SHARE, icon: 'pi pi-whatsapp', severity: 'success', tooltip: MESSAGES.INVOICE_MANAGEMENT.ACTIONS.SHARE_TOOLTIP }
   ];
 
   ngOnInit(): void {
@@ -87,11 +88,11 @@ export class InvoiceManagementComponent implements OnInit {
 
   onActionExecuted(event: { id: string; data: Invoice }): void {
     if (event.id === 'print') {
-      this.toastService.info('Print Started', 'Preparing invoice for printing...');
+      this.toastService.info(MESSAGES.INVOICE_MANAGEMENT.MESSAGES.PRINT_STARTED, MESSAGES.INVOICE_MANAGEMENT.MESSAGES.PRINT_PREPARING);
       this.activeAction.set('print');
       this.activeInvoiceId.set(event.data.id);
     } else if (event.id === 'download') {
-      this.toastService.info('Download Started', 'Preparing invoice PDF...');
+      this.toastService.info(MESSAGES.INVOICE_MANAGEMENT.MESSAGES.DOWNLOAD_STARTED, MESSAGES.INVOICE_MANAGEMENT.MESSAGES.DOWNLOAD_PREPARING);
       this.activeAction.set('download');
       this.activeInvoiceId.set(event.data.id);
     } else if (event.id === 'share') {
