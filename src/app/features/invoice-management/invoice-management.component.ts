@@ -9,6 +9,7 @@ import { StoreService } from '../../core/services/store/store.service';
 import { ToastService } from '../../core/services/notification/toast.service';
 import { Invoice } from '../../core/models/invoice/invoice.model';
 import { MESSAGES } from '../../core/constants/messages.const';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-invoice-management',
@@ -110,22 +111,23 @@ export class InvoiceManagementComponent implements OnInit {
       day: '2-digit', month: 'short', year: 'numeric'
     });
 
+    const storeName = invoice.storeName || 'our store';
+    const baseUrl = environment.apiUrl.replace('/api', '');
+    const publicLink = `${baseUrl}/api/public-invoice/${invoice.invoiceShareToken}/pdf`;
+
     const message = [
-      `*Invoice: ${invoice.invoiceNumber}*`,
-      `Date: ${date}`,
-      `Customer: ${invoice.customerName}`,
+      `Dear *${invoice.customerName}*,`,
       ``,
-      `Items: ${invoice.itemSummary || 'N/A'}`,
+      `Greetings from *${storeName}*.`,
+      `Your invoice for the recent purchase is ready.`,
       ``,
-      `Subtotal: ₹${invoice.subTotal.toFixed(2)}`,
-      `Discount: -₹${invoice.discountTotal.toFixed(2)}`,
-      `GST: +₹${invoice.taxTotal.toFixed(2)}`,
-      `*Grand Total: ₹${invoice.grandTotal.toFixed(2)}*`,
-      `Received: ₹${invoice.receivedAmount.toFixed(2)}`,
-      `Balance Due: ₹${invoice.balanceDue.toFixed(2)}`,
-      `Payment: ${invoice.paymentMode}`,
+      `*Invoice No:* #${invoice.invoiceNumber}`,
+      `*Date:* ${date}`,
+      `*Total Amount:* Rs.${invoice.grandTotal.toFixed(2)}`,
       ``,
-      `Thank you for your business with us!`,
+      `View & Download your Invoice:`,
+      `${publicLink}`,
+      ``,
       `_Powered by CaresPharma_`
     ].join('\n');
 

@@ -24,6 +24,7 @@ export interface Invoice {
   storePhone?: string;
   storeAddress?: string;
   storeLicense?: string;
+  invoiceShareToken?: string;
 }
 
 export interface GenerateInvoiceRequest {
