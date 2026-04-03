@@ -125,7 +125,7 @@ export class InvoiceManagementComponent implements OnInit {
       `Balance Due: ₹${invoice.balanceDue.toFixed(2)}`,
       `Payment: ${invoice.paymentMode}`,
       ``,
-      `Thank you for your business!`,
+      `Thank you for your business with us!`,
       `_Powered by CaresPharma_`
     ].join('\n');
 

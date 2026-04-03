@@ -7,7 +7,8 @@ import { PrimematerialModule } from '../../../core/primematerial.module';
 import { InvoiceService } from '../../../core/services/invoice/invoice.service';
 import { StoreService } from '../../../core/services/store/store.service';
 import { ToastService } from '../../../core/services/notification/toast.service';
-import { GenerateInvoiceRequest, BillingStatus, Invoice } from '../../../core/models/invoice/invoice.model';
+import { BillingStatus, GenerateInvoiceRequest, Invoice, PaymentMode } from '../../../core/models/invoice/invoice.model';
+import { NumberToWordsUtil } from '../../../core/utils/number-to-words.util';
 import { Store } from '../../../core/models/store/store.model';
 import { MESSAGES } from '../../../core/constants/messages.const';
 
@@ -94,26 +95,34 @@ export class GenerateInvoiceComponent implements OnInit {
 
   taxableValue = computed(() => this.subTotal() - this.discountTotal());
 
-  taxTotal = computed(() =>
-    this.cart().reduce((acc, item) => {
-      const base = item.rate * item.quantity;
-      const disc = base * item.discountPercent / 100;
-      return acc + ((base - disc) * item.taxPercent / 100);
-    }, 0)
-  );
+  cgstPercent = signal(2.5);
+  sgstPercent = signal(2.5);
 
-  grandTotal = computed(() => this.subTotal() - this.discountTotal() + this.taxTotal());
+  taxTotal = computed(() => {
+    const cgst = (this.taxableValue() * this.cgstPercent()) / 100;
+    const sgst = (this.taxableValue() * this.sgstPercent()) / 100;
+    return +(cgst + sgst).toFixed(2);
+  });
+
+  cgstAmount = computed(() => +(this.taxableValue() * this.cgstPercent() / 100).toFixed(2));
+  sgstAmount = computed(() => +(this.taxableValue() * this.sgstPercent() / 100).toFixed(2));
 
   roundOff = computed(() => {
-    const rounded = Math.round(this.grandTotal());
-    return +(rounded - this.grandTotal()).toFixed(2);
+    const actualTotal = this.taxableValue() + this.taxTotal();
+    const roundedTotal = Math.round(actualTotal);
+    return +(roundedTotal - actualTotal).toFixed(2);
   });
+
+  grandTotal = computed(() => Math.round(this.taxableValue() + this.taxTotal()));
+
+  totalQuantity = computed(() => this.cart().reduce((acc, item) => acc + item.quantity, 0));
+
+  amountInWords = computed(() => NumberToWordsUtil.convertToWords(this.grandTotal()));
 
   receivedAmount = signal(0);
 
   balanceDue = computed(() => {
-    const rounded = Math.round(this.grandTotal());
-    return +(rounded - this.receivedAmount()).toFixed(2);
+    return +(this.grandTotal() - this.receivedAmount()).toFixed(2);
   });
 
   ngOnInit(): void {
@@ -164,6 +173,8 @@ export class GenerateInvoiceComponent implements OnInit {
           this.transactionId.set(res.data.transactionId || '');
           this.receivedAmount.set(res.data.receivedAmount);
           this.selectedStoreId.set(res.data.storeId);
+          this.cgstPercent.set(res.data.cgstPercent || 2.5);
+          this.sgstPercent.set(res.data.sgstPercent || 2.5);
 
           if (res.data.itemSummary) {
             const parsed = this.parseItemSummary(res.data.itemSummary);
@@ -362,9 +373,13 @@ export class GenerateInvoiceComponent implements OnInit {
       subTotal: Number(this.subTotal()) || 0,
       discountTotal: Number(this.discountTotal()) || 0,
       taxTotal: Number(this.taxTotal()) || 0,
+      cgstTotal: Number(this.cgstAmount()) || 0,
+      sgstTotal: Number(this.sgstAmount()) || 0,
+      cgstPercent: Number(this.cgstPercent()) || 0,
+      sgstPercent: Number(this.sgstPercent()) || 0,
+      roundOff: Number(this.roundOff()) || 0,
       grandTotal: Number(this.grandTotal()) || 0,
       receivedAmount: Number(this.receivedAmount()) || 0,
-      roundOff: Number(this.roundOff()) || 0,
       balanceDue: Number(this.balanceDue()) || 0,
       paymentMode: this.paymentMode(),
       transactionId: this.transactionId() || undefined,

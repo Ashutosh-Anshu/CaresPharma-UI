@@ -113,9 +113,30 @@ $green: #10B981;
   margin-bottom: 8px;
 }
 
-.company-logo {
-  width: 42px;
-  height: 42px;
+.logo-wrapper {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba($cyan, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba($cyan, 0.15);
+
+  .company-logo {
+    max-width: 85%;
+    max-height: 85%;
+    object-fit: contain;
+  }
+
+  .logo-placeholder {
+    font-size: 24px;
+    color: $cyan;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 .company-name {
@@ -175,6 +196,39 @@ $green: #10B981;
   height: 1px;
   background: #e5e7eb;
   margin: 0 28px;
+}
+
+// ─── Signature ──────────────────────────────────────────
+.signature-section {
+  margin-top: 3.5rem;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 0 40px;
+
+  .signature-for {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 4rem;
+    text-transform: uppercase;
+  }
+
+  .signature-space {
+    width: 200px;
+    height: 1.5px;
+    background: #111827;
+    margin-bottom: 0.5rem;
+  }
+
+  .signature-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #374151;
+    width: 200px;
+    text-align: center;
+  }
 }
 
 // ─── Bill To Section ──────────────────────────────────────
@@ -289,7 +343,7 @@ $green: #10B981;
 .entry-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 16px; // Increased for better spacing
   align-items: flex-end;
 }
 
@@ -307,7 +361,8 @@ $green: #10B981;
     letter-spacing: 0.04em;
   }
 
-  ::ng-deep input, ::ng-deep .p-inputnumber-input {
+  ::ng-deep input,
+  ::ng-deep .p-inputnumber-input {
     background: #ffffff !important;
     background-color: #ffffff !important;
     color: #1A1A1A !important;
@@ -317,6 +372,56 @@ $green: #10B981;
       color: transparent !important;
     }
   }
+}
+
+// Custom Horizontal Number Input Styling
+::ng-deep .custom-number-input.p-inputnumber-buttons-horizontal {
+  .p-inputnumber-input {
+    text-align: center !important;
+    padding: 8px 5px !important;
+    border-radius: 0 !important;
+  }
+
+  .p-inputnumber-button-decrement {
+    background: #f1f5f9 !important;
+    border: 1px solid #e2e8f0 !important;
+    border-right: none !important;
+    color: #475569 !important;
+    border-top-left-radius: 8px !important;
+    border-bottom-left-radius: 8px !important;
+    width: 34px !important;
+
+    &:hover {
+      background: #e2e8f0 !important;
+    }
+
+    .p-button-icon {
+      font-size: 0.7rem !important;
+    }
+  }
+
+  .p-inputnumber-button-increment {
+    background: #f1f5f9 !important;
+    border: 1px solid #e2e8f0 !important;
+    border-left: none !important;
+    color: #475569 !important;
+    border-top-right-radius: 8px !important;
+    border-bottom-right-radius: 8px !important;
+    width: 34px !important;
+
+    &:hover {
+      background: #e2e8f0 !important;
+    }
+
+    .p-button-icon {
+      font-size: 0.7rem !important;
+    }
+  }
+}
+
+.qty-field,
+.tax-field {
+  min-width: 120px !important; // Ensure enough room for horiz buttons
 }
 
 .entry-btn-wrap {
@@ -388,66 +493,110 @@ $green: #10B981;
 
 // ─── Summary Section ──────────────────────────────────────
 .summary-section {
-  padding: 0 28px 20px;
-  display: flex;
-  justify-content: flex-end;
-  background: #ffffff !important;
-}
+  margin-top: 1rem;
+  padding: 1.5rem;
+  background: #fdfdfd;
+  border: 1px solid #eee;
+  border-radius: 8px;
 
-.summary-grid {
-  width: 100%;
-  max-width: 320px;
-}
+  .summary-layout-split {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
 
-.summary-row {
-  display: flex;
-  justify-content: space-between;
-  padding: 5px 0;
-  font-size: 0.8rem;
-  color: #6B7280;
-
-  span:last-child {
-    font-weight: 600;
-    color: #1A1A1A;
+    @media screen and (max-width: 768px) {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
   }
-}
 
-.summary-divider {
-  height: 1px;
-  background: #e5e7eb;
-  margin: 4px 0;
-}
+  .summary-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
 
-.grand-total {
-  padding: 8px 0 4px;
+    .words-section,
+    .terms-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
 
-  span {
-    font-size: 1rem !important;
-    font-weight: 800 !important;
-    color: $cyan !important;
+      .label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #6b7280;
+        text-transform: uppercase;
+        letter-spacing: 0.025em;
+      }
+
+      .value {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #1f2937;
+      }
+    }
   }
-}
 
-.balance-due {
-  padding-top: 6px;
+  .summary-grid {
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
 
-  span:first-child {
+    @media screen and (max-width: 768px) {
+      width: 100%;
+    }
+  }
+
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #4b5563;
+
+    .tax-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  }
+
+  .summary-divider {
+    height: 1px;
+    background: #e5e7eb;
+    margin: 0.5rem 0;
+  }
+
+  .grand-total-new {
+    border-radius: 6px;
+    background: var(--brand-cyan, #00BCD4);
+    color: white !important;
+    padding: 0.75rem !important;
+    font-size: 1.1rem !important;
+    font-weight: 700 !important;
+
+    span {
+      color: white !important;
+    }
+  }
+
+  .balance-due {
+    margin-top: 0.25rem;
+    padding-top: 0.5rem;
+    border-top: 1px dotted #ccc;
+    font-size: 1rem;
     font-weight: 700;
-    color: #1A1A1A;
   }
-
-  span:last-child {
-    font-size: 0.92rem;
-    font-weight: 800;
-  }
-}
-
-.text-red {
-  color: #ef4444 !important;
 }
 
 .text-green {
   color: $green !important;
+}
+
+.text-red {
+  color: #ef4444 !important;
 }
 
 ::ng-deep .received-input {
@@ -485,26 +634,59 @@ $green: #10B981;
 
 // ─── Footer ───────────────────────────────────────────────
 .invoice-footer {
-  padding: 12px 28px;
+  margin-top: 3rem;
+  padding: 24px 28px;
   text-align: center;
   background: #ffffff !important;
-}
 
-.footer-divider {
-  height: 1px;
-  background: #e5e7eb;
-  margin-bottom: 10px;
-}
+  .footer-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, #eee, transparent);
+    margin-bottom: 1.5rem;
+  }
 
-.powered-by {
-  font-size: 0.68rem;
-  color: #6B7280;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-
-  strong {
-    color: #00BCD4;
+  .thank-you {
+    font-size: 1rem;
     font-weight: 700;
+    color: #111827;
+    margin-bottom: 0.25rem;
+  }
+
+  .computer-gen {
+    font-size: 0.75rem;
+    color: #6b7280;
+    font-style: italic;
+    margin-bottom: 1rem;
+  }
+
+  .footer-branding {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+
+    .brand-text {
+      color: #374151;
+
+      strong {
+        color: var(--brand-cyan, #00BCD4);
+      }
+    }
+
+    .divider {
+      color: #d1d5db;
+    }
+
+    .brand-link {
+      color: var(--brand-cyan, #00BCD4);
+      text-decoration: none;
+      font-weight: 600;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
   }
 }
 
@@ -635,17 +817,19 @@ $green: #10B981;
 
 @media print {
   @page {
-    margin: 0 !important; /* Removes browser header/footer URLs */
+    margin: 0 !important;
+    /* Removes browser header/footer URLs */
   }
 
   ::ng-deep body {
     background-color: #ffffff !important;
     background: #ffffff !important;
     margin: 0;
-    padding: 12mm 15mm !important; /* Safe printer padding */
+    padding: 12mm 15mm !important;
+    /* Safe printer padding */
     box-sizing: border-box;
   }
-  
+
   .no-print {
     display: none !important;
   }
@@ -657,7 +841,8 @@ $green: #10B981;
   }
 
   .invoice-container {
-    max-width: 100% !important; /* Allow it to fill A4 width */
+    max-width: 100% !important;
+    /* Allow it to fill A4 width */
     width: 100% !important;
     margin: 0 !important;
   }
@@ -690,7 +875,8 @@ $green: #10B981;
     print-color-adjust: exact;
   }
 
-  .company-name, .bill-to-label {
+  .company-name,
+  .bill-to-label {
     color: #00BCD4 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
