@@ -1,7 +1,7 @@
 export interface GridColumn {
     field: string;
     header: string;
-    type?: 'text' | 'date' | 'badge' | 'currency' | 'status' | 'image' | 'boolean';
+    type?: 'text' | 'date' | 'badge' | 'currency' | 'status' | 'image' | 'boolean' | 'due';
     sortable?: boolean;
     width?: string;
 }

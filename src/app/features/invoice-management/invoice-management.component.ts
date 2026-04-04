@@ -36,7 +36,8 @@ export class InvoiceManagementComponent implements OnInit {
     { field: 'billingDate', header: MESSAGES.INVOICE_MANAGEMENT.COLUMNS.DATE, type: 'date', sortable: true, width: '120px' },
     { field: 'customerName', header: MESSAGES.INVOICE_MANAGEMENT.COLUMNS.CUSTOMER, sortable: true },
     { field: 'grandTotal', header: MESSAGES.INVOICE_MANAGEMENT.COLUMNS.TOTAL, type: 'currency', sortable: true, width: '130px' },
-    { field: 'receivedAmount', header: MESSAGES.INVOICE_MANAGEMENT.COLUMNS.RECEIVED, type: 'currency', sortable: true, width: '130px' }
+    { field: 'receivedAmount', header: MESSAGES.INVOICE_MANAGEMENT.COLUMNS.RECEIVED, type: 'currency', sortable: true, width: '130px' },
+    { field: 'balanceDue', header: 'Due Amount', type: 'due', sortable: true, width: '130px' }
   ];
 
   actions: GridAction[] = [

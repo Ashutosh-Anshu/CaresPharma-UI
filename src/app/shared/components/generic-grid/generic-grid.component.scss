@@ -53,3 +53,16 @@
         transform: scale(1.1);
     }
 }
+
+// Due Amount column styles
+.due-amount {
+    color: #ef4444 !important; // Red for pending due
+    font-weight: 700;
+}
+
+.due-nil {
+    color: #10B981 !important; // Green for fully paid
+    font-weight: 600;
+    font-style: italic;
+    letter-spacing: 0.02em;
+}

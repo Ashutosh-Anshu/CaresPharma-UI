@@ -38,6 +38,15 @@
                                     {{ rowData[col.field] | currency:'INR':'symbol' }}
                                 </span>
                             }
+                            @case ('due') {
+                                @if (rowData[col.field] > 0) {
+                                    <span class="text-sm font-bold due-amount">
+                                        {{ rowData[col.field] | currency:'INR':'symbol' }}
+                                    </span>
+                                } @else {
+                                    <span class="text-sm font-semibold due-nil">N/A</span>
+                                }
+                            }
                             @case ('status') {
                                 <p-tag [value]="rowData[col.field]"
                                     [severity]="getStatusSeverity(rowData[col.field])">
