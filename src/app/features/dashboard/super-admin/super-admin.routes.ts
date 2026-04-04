@@ -19,7 +19,7 @@ export const superAdminRoutes: Routes = [
                 path: 'subscription-plans',
                 title: 'Subscription Plan Management',
                 loadComponent: () => import('./plan-management/plan-management.component').then(m => m.PlanManagementComponent)
-            }
+            },
         ]
     }
 ];

@@ -20,3 +20,4 @@ export * from "./super-admin/owner-list-response.model";
 export * from "./payment/payment.model";
 export * from "./invoice/invoice.model";
 export * from "./store/store.model";
+export * from "./chat-support";

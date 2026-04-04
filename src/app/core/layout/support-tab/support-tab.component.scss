@@ -27,6 +27,33 @@
         transform: translateX(100%);
     }
 
+    &.has-unread {
+        animation: pulseTab 3s infinite;
+    }
+
+    .unread-badge {
+        position: absolute;
+        bottom: 12px; // Positioned near the bottom icon for desktop
+        left: 50%;
+        transform: translateX(-50%);
+        background: #ef4444; 
+        color: #fff;
+        min-width: 20px;
+        height: 20px;
+        padding: 0 5px;
+        border-radius: 50%;
+        font-size: 0.65rem;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid var(--primary-color);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        z-index: 10;
+        animation: bounceIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        writing-mode: horizontal-tb;
+    }
+
     .tab-content {
         writing-mode: vertical-lr;
         transform: rotate(180deg);
@@ -49,10 +76,21 @@
 
     // MOBILE & TABLET: Circle Icon
     @media (max-width: 991px) {
-        right: 60px !important; // Final safety distance to prevent clipping
-        width: 65px !important; // Slightly larger for better visibility
+        right: 60px !important; 
+        width: 65px !important; 
         height: 65px !important;
         border-radius: 50% !important;
+        
+        .unread-badge {
+            bottom: auto;
+            top: 0;
+            right: 0;
+            transform: translate(25%, -25%);
+            width: 24px;
+            height: 24px;
+            font-size: 0.75rem;
+            border-color: #fff;
+        }
         padding: 0 !important;
         display: flex;
         align-items: center;
@@ -78,6 +116,18 @@
             }
         }
     }
+}
+
+@keyframes pulseTab {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
 }
 
 // Glow Animation
@@ -146,12 +196,14 @@
                 align-items: center;
                 gap: 5px;
 
-                &::before {
-                    content: '';
+                .online-dot {
                     width: 6px;
                     height: 6px;
                     background: #4ADE80;
                     border-radius: 50%;
+                    display: inline-block;
+
+                    &.disconnected { background: #FCD34D; }
                 }
             }
         }
@@ -283,6 +335,45 @@
             .chat-body {
                 flex: 1;
             }
+        }
+    }
+
+    &.admin-mode {
+        width: 850px;
+        max-width: 95vw;
+        height: 680px; 
+        max-height: 85vh;
+        border-radius: 20px;
+        background: var(--background-primary); 
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+
+        .admin-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            overflow: hidden;
+            
+            app-admin-chat-panel {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                min-height: 0;
+                height: 100%;
+            }
+        }
+        
+        @media (max-width: 991px) {
+            width: 100% !important;
+            max-width: 100vw !important;
+            height: 100dvh !important;
+            max-height: 100dvh !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            border-radius: 0 !important;
         }
     }
 }

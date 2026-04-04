@@ -1,52 +1,71 @@
 <div class="support-tab-wrapper">
-    <!-- Vertical Tab Toggle (Desktop) / Circle (Mobile) -->
+    <!-- Vertical Tab Toggle -->
     <div class="support-tab" [style.top.px]="y" (mousedown)="onMouseDown($event)" (touchstart)="onTouchStart($event)"
-        (click)="toggleChat()" [class.dragging]="isDragging" [class.hidden]="showChat()">
+        (click)="toggleChat()" [class.dragging]="isDragging" [class.hidden]="showChat()"
+        [class.has-unread]="unreadCount() > 0 && isSuperAdmin()">
+        
+        @if (unreadCount() > 0 && isSuperAdmin()) {
+            <div class="unread-badge">
+                {{ unreadCount() > 99 ? '99+' : unreadCount() }}
+            </div>
+        }
+
         <div class="tab-content">
             <i class="pi pi-comments"></i>
-            <span>24/7 CUSTOMER SUPPORT</span>
+            <span>{{ messages$.SUPPORT_CHAT.TAB_LABEL }}</span>
         </div>
     </div>
 
     <!-- WhatsApp Style Chat Window -->
-    <div class="chat-container animate-fadeIn" *ngIf="showChat()" [@slideInOut]>
-        <!-- Header -->
-        <div class="chat-header">
-            <div class="header-info">
-                <div class="bot-avatar">
-                    <i class="pi pi-user"></i>
+    <div class="chat-container animate-fadeIn" *ngIf="showChat()" [@slideInOut] [class.admin-mode]="isSuperAdmin()">
+        
+        @if (isSuperAdmin()) {
+            <!-- Admin View: Full Thread Management -->
+            <div class="admin-wrapper">
+                <app-admin-chat-panel (close)="showChat.set(false)"></app-admin-chat-panel>
+            </div>
+        } @else {
+            <!-- Owner/Tenant View: Simple Bot Chat -->
+            <div class="tenant-wrapper" style="height: 100%; display: flex; flex-direction: column;">
+                <div class="chat-header">
+                    <div class="header-info">
+                        <div class="bot-avatar">
+                            <i class="pi pi-user"></i>
+                        </div>
+                        <div>
+                            <h3>{{ messages$.SUPPORT_CHAT.TITLE }}</h3>
+                            <div class="status">
+                                <span class="online-dot" [class.disconnected]="!isConnected"></span>
+                                {{ isConnected ? messages$.SUPPORT_CHAT.STATUS_ONLINE : messages$.SUPPORT_CHAT.CONNECTING }}
+                            </div>
+                        </div>
+                    </div>
+                    <button class="close-btn" (click)="showChat.set(false)">
+                        <i class="pi pi-times"></i>
+                    </button>
                 </div>
-                <div>
-                    <h3>Support Assistant</h3>
-                    <div class="status">Always Online</div>
+
+                <div class="chat-body" #chatBody>
+                    <div *ngFor="let msg of messages()" class="message" [ngClass]="msg.sender" [@slideInOut]>
+                        {{ msg.text }}
+                        <span class="time">{{ msg.time | date:'shortTime' }}</span>
+                    </div>
+                </div>
+
+                <div class="chat-footer">
+                    <div class="input-wrap">
+                        <input type="text" [(ngModel)]="newMessage" (keyup.enter)="sendMessage()"
+                            [placeholder]="messages$.SUPPORT_CHAT.PLACEHOLDER">
+                    </div>
+                    <button class="send-btn" (click)="sendMessage()">
+                        <i class="pi pi-send"></i>
+                    </button>
                 </div>
             </div>
-            <button class="close-btn" (click)="showChat.set(false)">
-                <i class="pi pi-times"></i>
-            </button>
-        </div>
-
-        <!-- Chat Body -->
-        <div class="chat-body">
-            <div *ngFor="let msg of messages()" class="message" [ngClass]="msg.sender">
-                {{ msg.text }}
-                <span class="time">{{ msg.time | date:'shortTime' }}</span>
-            </div>
-        </div>
-
-        <!-- Chat Footer -->
-        <div class="chat-footer">
-            <div class="input-wrap">
-                <input type="text" [(ngModel)]="newMessage" (keyup.enter)="sendMessage()" 
-                       placeholder="How can we help?">
-            </div>
-            <button class="send-btn" (click)="sendMessage()">
-                <i class="pi pi-send"></i>
-            </button>
-        </div>
+        }
 
         <div class="footer-legal">
-            <p>Powered by CaresPharma</p>
+            <p>{{ messages$.SUPPORT_CHAT.POWERED_BY }}</p>
         </div>
     </div>
 </div>

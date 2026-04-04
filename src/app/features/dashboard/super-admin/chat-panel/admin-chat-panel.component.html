@@ -1,0 +1,114 @@
+<div class="chat-panel-wrapper animate-fadeIn" [class.thread-selected]="!!selectedThread()">
+
+  <div class="panel-body">
+
+    <!-- Left Sidebar: Tenant List -->
+    <aside class="tenant-sidebar">
+      <div class="sidebar-header">
+         <div class="header-main">
+            <h3>Active Threads</h3>
+            <span class="online-count">{{ threads().length }} Online</span>
+         </div>
+         <button class="close-btn mobile-only" (click)="close.emit()">
+            <i class="pi pi-times"></i>
+         </button>
+      </div>
+
+      @if (threads().length === 0) {
+        <div class="empty-state">
+          <i class="pi pi-inbox"></i>
+          <p>{{ msg.NO_ACTIVE_CHATS }}</p>
+          <small>{{ msg.NO_ACTIVE_CHATS_DESC }}</small>
+        </div>
+      }
+
+      @for (thread of threads(); track thread.tenant.connectionId) {
+        <div class="tenant-item" [class.active]="selectedThread()?.tenant?.connectionId === thread.tenant.connectionId"
+          (click)="selectThread(thread)">
+          <div class="tenant-avatar" [style.background]="getAvatarColor(thread.tenant.storeName)">
+            {{ getInitials(thread.tenant.storeName) }}
+          </div>
+          <div class="tenant-meta">
+            <span class="tenant-name">{{ thread.tenant.storeName }}</span>
+            <span class="last-msg">
+              {{ thread.messages.length ? thread.messages[thread.messages.length - 1].text : msg.STATUS_ONLINE }}
+            </span>
+          </div>
+          @if (thread.unread > 0) {
+            <span class="unread-badge">{{ thread.unread }}</span>
+          }
+          <span class="online-dot"></span>
+        </div>
+      }
+    </aside>
+
+    <!-- Right: Active Chat Thread -->
+    <section class="chat-area">
+      @if (!selectedThread()) {
+        <div class="no-selection-header">
+           <button class="close-btn" (click)="close.emit()">
+              <i class="pi pi-times"></i>
+           </button>
+        </div>
+        <div class="no-selection">
+          <div class="empty-bubble">
+            <i class="pi pi-comments"></i>
+          </div>
+          <h3>{{ msg.SELECT_CONVERSATION }}</h3>
+          <p>{{ msg.SELECT_CONVERSATION_DESC }}</p>
+          <div class="hint-badge">
+             <i class="pi pi-info-circle"></i>
+             <span>New messages will appear in the sidebar on the left</span>
+          </div>
+        </div>
+      } @else {
+        <!-- Thread Header -->
+        <div class="thread-header">
+          <div class="header-left">
+              <button class="back-btn mobile-only" (click)="backToList()">
+                <i class="pi pi-arrow-left"></i>
+              </button>
+              
+              <div class="thread-avatar" [style.background]="getAvatarColor(selectedThread()?.tenant?.storeName || '')">
+                {{ getInitials(selectedThread()?.tenant?.storeName || '') }}
+              </div>
+              <div class="thread-info">
+                <div class="name-row">
+                  <strong>{{ selectedThread()?.tenant?.storeName }}</strong>
+                  <!-- <span class="id-badge">ID: {{ (selectedThread()?.tenant?.tenantId | slice:0:8) || 'N/A' }}</span> -->
+                </div>
+                <small class="online-label">
+                  <span class="online-dot sm"></span>
+                  {{ msg.ONLINE_DOT }}
+                </small>
+              </div>
+          </div>
+
+          <button class="close-btn" (click)="close.emit()">
+            <i class="pi pi-times"></i>
+          </button>
+        </div>
+
+        <!-- Messages -->
+        <div class="thread-body" #chatThread>
+          @for (m of selectedThread()?.messages || []; track $index) {
+            <div class="bubble" [ngClass]="m.sender">
+              <span class="bubble-text">{{ m.text }}</span>
+              <span class="bubble-time">{{ m.time | date:'shortTime' }}</span>
+            </div>
+          }
+        </div>
+
+        <!-- Reply Input -->
+        <div class="thread-footer">
+          <input class="reply-input" type="text" [(ngModel)]="replyText"
+            (keyup.enter)="sendReply()" [placeholder]="msg.REPLY_PLACEHOLDER" />
+          <button class="send-btn" (click)="sendReply()" [title]="msg.SEND">
+            <i class="pi pi-send"></i>
+          </button>
+        </div>
+      }
+    </section>
+
+  </div>
+</div>

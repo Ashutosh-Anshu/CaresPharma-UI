@@ -202,5 +202,24 @@ export const MESSAGES = {
     DEFAULT_STORE_NAME: "CaresPharma",
     DEFAULT_PHONE: "+91 00000 00000",
     DEFAULT_FILE_NAME: "invoice"
+  },
+  SUPPORT_CHAT: {
+    TITLE: "Support Assistant",
+    STATUS_ONLINE: "Online",
+    TAB_LABEL: "24/7 CUSTOMER SUPPORT",
+    PLACEHOLDER: "How can we help?",
+    POWERED_BY: "Powered by CaresPharma",
+    WELCOME_MESSAGE: "Hi! How can we help you today?",
+    ADMIN_PANEL_TITLE: "Live Support Chat",
+    ADMIN_PANEL_SUBTITLE: "Real-time tenant support — reply to any active conversation",
+    NO_ACTIVE_CHATS: "No active conversations",
+    NO_ACTIVE_CHATS_DESC: "Tenants will appear here when they open the chat.",
+    SELECT_CONVERSATION: "Select a conversation",
+    SELECT_CONVERSATION_DESC: "Choose a tenant from the left panel to view and reply.",
+    REPLY_PLACEHOLDER: "Type your reply...",
+    ONLINE_DOT: "Online",
+    SEND: "Send",
+    CONNECTING: "Connecting...",
+    DISCONNECTED: "Disconnected"
   }
 };
