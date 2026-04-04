@@ -341,15 +341,19 @@ $green: #10B981;
 }
 
 .entry-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 20px;
+}
+
+.entry-col {
   display: flex;
-  flex-wrap: wrap;
-  gap: 16px; // Increased for better spacing
-  align-items: flex-end;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .entry-field {
-  flex: 1;
-  min-width: 90px;
+  width: 100%;
 
   label {
     display: block;
@@ -367,11 +371,23 @@ $green: #10B981;
     background-color: #ffffff !important;
     color: #1A1A1A !important;
     border-color: #e5e7eb !important;
+    width: 100% !important;
 
     &:focus::placeholder {
       color: transparent !important;
     }
   }
+
+  ::ng-deep .p-inputnumber {
+    width: 100% !important;
+  }
+}
+
+// Save button centered below the grid
+.entry-save-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
 }
 
 // Custom Horizontal Number Input Styling
@@ -419,22 +435,12 @@ $green: #10B981;
   }
 }
 
-.qty-field,
-.tax-field {
-  min-width: 120px !important; // Ensure enough room for horiz buttons
-}
-
-.entry-btn-wrap {
-  flex: 0 0 auto;
-  min-width: auto;
-}
-
 ::ng-deep .add-item-btn {
   background: $cyan !important;
   border: none !important;
   border-radius: 8px !important;
   font-weight: 700 !important;
-  padding: 8px 16px !important;
+  padding: 8px 24px !important;
 }
 
 // ─── Items Table ──────────────────────────────────────────
@@ -755,11 +761,12 @@ $green: #10B981;
   }
 
   .entry-grid {
-    gap: 6px;
+    grid-template-columns: 1fr; // Single column on tablet
+    gap: 8px;
   }
 
-  .entry-field {
-    min-width: 75px;
+  .entry-save-wrap {
+    margin-top: 10px;
   }
 }
 
@@ -808,6 +815,15 @@ $green: #10B981;
 
   .bill-to-field {
     min-width: 100%;
+  }
+
+  .entry-grid {
+    grid-template-columns: 1fr; // Single column on mobile
+    gap: 6px;
+  }
+
+  .entry-save-wrap {
+    margin-top: 8px;
   }
 
   .company-name {

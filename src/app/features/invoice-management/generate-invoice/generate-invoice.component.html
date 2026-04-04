@@ -101,43 +101,52 @@
       <div class="entry-section no-print">
         <h3 class="section-title">{{ messages.GENERATE_INVOICE.ADD_ITEM }}</h3>
         <div class="entry-grid">
-          <div class="entry-field">
-            <label for="itemName">{{ messages.GENERATE_INVOICE.ITEM_NAME }} *</label>
-            <input id="itemName" name="itemName" pInputText [(ngModel)]="newItem.name"
-              placeholder="Medicine / Product name" />
+          <!-- Left Column -->
+          <div class="entry-col">
+            <div class="entry-field">
+              <label for="itemName">{{ messages.GENERATE_INVOICE.ITEM_NAME }} *</label>
+              <input id="itemName" name="itemName" pInputText [(ngModel)]="newItem.name"
+                placeholder="Medicine / Product name" />
+            </div>
+            <div class="entry-field">
+              <label for="itemHsn">{{ messages.GENERATE_INVOICE.HSN }}</label>
+              <input id="itemHsn" name="itemHsn" pInputText [(ngModel)]="newItem.hsnCode" placeholder="HSN Code" />
+            </div>
+            <div class="entry-field">
+              <label for="itemRate">{{ messages.GENERATE_INVOICE.RATE }}</label>
+              <p-inputNumber inputId="itemRate" name="itemRate" [(ngModel)]="newItem.rate" mode="currency" currency="INR"
+                [min]="0"></p-inputNumber>
+            </div>
           </div>
-          <div class="entry-field">
-            <label for="itemHsn">{{ messages.GENERATE_INVOICE.HSN }}</label>
-            <input id="itemHsn" name="itemHsn" pInputText [(ngModel)]="newItem.hsnCode" placeholder="HSN Code" />
+
+          <!-- Right Column -->
+          <div class="entry-col">
+            <div class="entry-field">
+              <label for="itemDisc">{{ messages.GENERATE_INVOICE.DISC }} %</label>
+              <p-inputNumber inputId="itemDisc" name="itemDisc" [(ngModel)]="newItem.discountPercent" suffix="%" [min]="0"
+                [max]="100"></p-inputNumber>
+            </div>
+            <div class="entry-field qty-field">
+              <label for="invItemQty">{{ messages.GENERATE_INVOICE.QTY }}</label>
+              <p-inputNumber inputId="invItemQty" name="invItemQty" [(ngModel)]="newItem.quantity" [showButtons]="true"
+                buttonLayout="horizontal" incrementButtonIcon="pi pi-plus" decrementButtonIcon="pi pi-minus" [min]="1"
+                [style]="{'width': '110px'}" styleClass="custom-number-input">
+              </p-inputNumber>
+            </div>
+            <div class="entry-field tax-field">
+              <label for="invItemTax">{{ messages.GENERATE_INVOICE.TAX }} %</label>
+              <p-inputNumber inputId="invItemTax" name="invItemTax" [(ngModel)]="newItem.taxPercent" suffix="%"
+                [showButtons]="true" buttonLayout="horizontal" incrementButtonIcon="pi pi-plus"
+                decrementButtonIcon="pi pi-minus" [min]="0" [style]="{'width': '110px'}" styleClass="custom-number-input">
+              </p-inputNumber>
+            </div>
           </div>
-          <div class="entry-field">
-            <label for="itemRate">{{ messages.GENERATE_INVOICE.RATE }}</label>
-            <p-inputNumber inputId="itemRate" name="itemRate" [(ngModel)]="newItem.rate" mode="currency" currency="INR"
-              [min]="0"></p-inputNumber>
-          </div>
-          <div class="entry-field">
-            <label for="itemDisc">{{ messages.GENERATE_INVOICE.DISC }} %</label>
-            <p-inputNumber inputId="itemDisc" name="itemDisc" [(ngModel)]="newItem.discountPercent" suffix="%" [min]="0"
-              [max]="100"></p-inputNumber>
-          </div>
-          <div class="entry-field qty-field">
-            <label for="invItemQty">{{ messages.GENERATE_INVOICE.QTY }}</label>
-            <p-inputNumber inputId="invItemQty" name="invItemQty" [(ngModel)]="newItem.quantity" [showButtons]="true"
-              buttonLayout="horizontal" incrementButtonIcon="pi pi-plus" decrementButtonIcon="pi pi-minus" [min]="1"
-              [style]="{'width': '110px'}" styleClass="custom-number-input">
-            </p-inputNumber>
-          </div>
-          <div class="entry-field tax-field">
-            <label for="invItemTax">{{ messages.GENERATE_INVOICE.TAX }} %</label>
-            <p-inputNumber inputId="invItemTax" name="invItemTax" [(ngModel)]="newItem.taxPercent" suffix="%"
-              [showButtons]="true" buttonLayout="horizontal" incrementButtonIcon="pi pi-plus"
-              decrementButtonIcon="pi pi-minus" [min]="0" [style]="{'width': '110px'}" styleClass="custom-number-input">
-            </p-inputNumber>
-          </div>
-          <div class="entry-field entry-btn-wrap">
-            <p-button icon="pi pi-plus" [label]="messages.COMMON.SAVE" (onClick)="addItem()"
-              styleClass="add-item-btn"></p-button>
-          </div>
+        </div>
+
+        <!-- Save Button (centered below) -->
+        <div class="entry-save-wrap">
+          <p-button icon="pi pi-plus" [label]="messages.COMMON.SAVE" (onClick)="addItem()"
+            styleClass="add-item-btn"></p-button>
         </div>
       </div>
       }
