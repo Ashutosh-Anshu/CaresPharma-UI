@@ -215,6 +215,43 @@ html {
   }
 }
 
+/* Global Form Input Styles */
+input, select, textarea, .p-inputtext, .p-inputnumber-input {
+  color: var(--text-primary) !important;
+  background-color: var(--background-primary) !important;
+  transition: all 0.3s ease;
+
+  &::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.5;
+  }
+}
+
+/* Global Input Group / Wrapper Styles */
+.input-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+
+  .input-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.6;
+    transition: all 0.25s;
+  }
+
+  &:focus-within .input-icon {
+    color: var(--primary-color) !important;
+    opacity: 0.9;
+  }
+}
+
 /* Dark theme specific styles */
 .dark-theme {
   .p-card {

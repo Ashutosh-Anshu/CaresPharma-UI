@@ -82,13 +82,12 @@ $green: #10B981;
 
 // ─── Invoice Card ─────────────────────────────────────────
 .invoice-card {
-  background: #ffffff !important;
-  background-color: #ffffff !important;
-  border: 1px solid #e5e7eb !important;
+  background: var(--background-primary) !important;
+  border: 1px solid var(--border-color) !important;
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.08);
-  color: #1A1A1A !important;
+  box-shadow: var(--shadow-medium);
+  color: var(--text-primary) !important;
 }
 
 // ─── Invoice Header ───────────────────────────────────────
@@ -98,7 +97,7 @@ $green: #10B981;
   gap: 24px;
   padding: 24px 28px 18px;
   flex-wrap: wrap;
-  background: #ffffff !important;
+  background: var(--background-primary) !important;
 }
 
 .company-info {
@@ -234,7 +233,7 @@ $green: #10B981;
 // ─── Bill To Section ──────────────────────────────────────
 .bill-to-section {
   padding: 16px 28px;
-  background: #ffffff !important;
+  background: var(--background-secondary) !important;
 }
 
 .bill-to-label {
@@ -297,11 +296,9 @@ $green: #10B981;
 ::ng-deep .field-input {
   width: 100%;
   padding: 8px 12px !important;
-  border: 1px solid #e5e7eb !important;
+  border: 1px solid var(--border-color) !important;
   border-radius: 8px !important;
   font-size: 0.82rem !important;
-  background: #ffffff !important;
-  color: #1A1A1A !important;
 
   &:focus {
     border-color: $cyan !important;
@@ -319,16 +316,14 @@ $green: #10B981;
   .p-dropdown {
     width: 100%;
     border-radius: 8px;
-    border-color: #e5e7eb;
-    background: #ffffff !important;
-    color: #1A1A1A !important;
+    border-color: var(--border-color);
   }
 }
 
 // ─── Entry Section ────────────────────────────────────────
 .entry-section {
   padding: 0 28px 16px;
-  background: #ffffff !important;
+  background: var(--background-primary) !important;
 }
 
 .section-title {
@@ -367,10 +362,7 @@ $green: #10B981;
 
   ::ng-deep input,
   ::ng-deep .p-inputnumber-input {
-    background: #ffffff !important;
-    background-color: #ffffff !important;
-    color: #1A1A1A !important;
-    border-color: #e5e7eb !important;
+    border-color: var(--border-color) !important;
     width: 100% !important;
 
     &:focus::placeholder {
@@ -447,7 +439,7 @@ $green: #10B981;
 .items-table {
   padding: 0 28px 16px;
   overflow-x: auto;
-  background: #ffffff !important;
+  background: var(--background-primary) !important;
 }
 
 ::ng-deep .invoice-table {
@@ -610,10 +602,7 @@ $green: #10B981;
     font-size: 0.8rem !important;
     padding: 4px 8px !important;
     border-radius: 6px !important;
-    background: #ffffff !important;
-    background-color: #ffffff !important;
-    color: #1A1A1A !important;
-    border-color: #e5e7eb !important;
+    border-color: var(--border-color) !important;
   }
 }
 
@@ -621,7 +610,7 @@ $green: #10B981;
 .action-bar {
   padding: 0 28px 20px;
   text-align: right;
-  background: #ffffff !important;
+  background: var(--background-primary) !important;
 }
 
 ::ng-deep .save-btn {
@@ -643,7 +632,7 @@ $green: #10B981;
   margin-top: 3rem;
   padding: 24px 28px;
   text-align: center;
-  background: #ffffff !important;
+  background: var(--background-primary) !important;
 
   .footer-divider {
     height: 1px;
