@@ -160,12 +160,12 @@ $green: #10B981;
 .invoice-label {
   font-size: 0.8rem;
   font-weight: 800;
-  color: #1A1A1A;
+  color: var(--text-primary);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   margin-bottom: 10px;
   padding-bottom: 8px;
-  border-bottom: 2px solid #00BCD4;
+  border-bottom: 2px solid var(--primary-color);
   display: inline-block;
 }
 
@@ -178,13 +178,13 @@ $green: #10B981;
 
 .meta-key {
   font-size: 0.73rem;
-  color: #6B7280;
+  color: var(--text-secondary);
   font-weight: 600;
 }
 
 .meta-val {
   font-size: 0.8rem;
-  color: #1A1A1A;
+  color: var(--text-primary);
   font-weight: 700;
   min-width: 80px;
   text-align: right;
@@ -193,7 +193,7 @@ $green: #10B981;
 // ─── Divider ──────────────────────────────────────────────
 .divider {
   height: 1px;
-  background: #e5e7eb;
+  background: var(--border-color);
   margin: 0 28px;
 }
 
@@ -209,7 +209,7 @@ $green: #10B981;
   .signature-for {
     font-size: 0.95rem;
     font-weight: 700;
-    color: #111827;
+    color: var(--text-primary);
     margin-bottom: 4rem;
     text-transform: uppercase;
   }
@@ -217,14 +217,14 @@ $green: #10B981;
   .signature-space {
     width: 200px;
     height: 1.5px;
-    background: #111827;
+    background: var(--text-primary);
     margin-bottom: 0.5rem;
   }
 
   .signature-label {
     font-size: 0.85rem;
     font-weight: 700;
-    color: #374151;
+    color: var(--text-secondary);
     width: 200px;
     text-align: center;
   }
@@ -259,7 +259,7 @@ $green: #10B981;
     display: block;
     font-size: 0.7rem;
     font-weight: 700;
-    color: #6B7280;
+    color: var(--text-secondary);
     margin-bottom: 5px;
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -290,7 +290,7 @@ $green: #10B981;
 .bill-to-val {
   font-size: 0.88rem;
   font-weight: 600;
-  color: #1A1A1A;
+  color: var(--text-primary);
 }
 
 ::ng-deep .field-input {
@@ -329,7 +329,7 @@ $green: #10B981;
 .section-title {
   font-size: 0.75rem;
   font-weight: 700;
-  color: #1A1A1A;
+  color: var(--text-primary);
   margin-bottom: 10px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -354,7 +354,7 @@ $green: #10B981;
     display: block;
     font-size: 0.65rem;
     font-weight: 700;
-    color: #6B7280;
+    color: var(--text-secondary);
     margin-bottom: 3px;
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -391,10 +391,10 @@ $green: #10B981;
   }
 
   .p-inputnumber-button-decrement {
-    background: #f1f5f9 !important;
-    border: 1px solid #e2e8f0 !important;
+    background: var(--background-secondary) !important;
+    border: 1px solid var(--border-color) !important;
     border-right: none !important;
-    color: #475569 !important;
+    color: var(--text-secondary) !important;
     border-top-left-radius: 8px !important;
     border-bottom-left-radius: 8px !important;
     width: 34px !important;
@@ -409,10 +409,10 @@ $green: #10B981;
   }
 
   .p-inputnumber-button-increment {
-    background: #f1f5f9 !important;
-    border: 1px solid #e2e8f0 !important;
+    background: var(--background-secondary) !important;
+    border: 1px solid var(--border-color) !important;
     border-left: none !important;
-    color: #475569 !important;
+    color: var(--text-secondary) !important;
     border-top-right-radius: 8px !important;
     border-bottom-right-radius: 8px !important;
     width: 34px !important;
@@ -444,28 +444,26 @@ $green: #10B981;
 
 ::ng-deep .invoice-table {
   font-size: 0.76rem;
-  background: #ffffff !important;
+  background: var(--background-primary) !important;
 
   th {
-    background: #f0f2f5 !important;
-    background-color: #f0f2f5 !important;
-    color: #374151 !important;
+    background: var(--background-secondary) !important;
+    color: var(--text-primary) !important;
     font-weight: 700 !important;
     font-size: 0.68rem !important;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     padding: 9px 8px !important;
     white-space: nowrap;
-    border-bottom: 2px solid #e5e7eb !important;
+    border-bottom: 2px solid var(--border-color) !important;
   }
 
   td {
     padding: 7px 8px !important;
     vertical-align: middle;
-    border-bottom: 1px solid #f0f0f0 !important;
-    background: #ffffff !important;
-    background-color: #ffffff !important;
-    color: #1A1A1A !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    background: var(--background-primary) !important;
+    color: var(--text-primary) !important;
   }
 
   .item-name {
@@ -483,9 +481,9 @@ $green: #10B981;
   .empty-row {
     text-align: center;
     padding: 24px !important;
-    color: #6B7280;
+    color: var(--text-secondary);
     font-size: 0.82rem;
-    background: #ffffff !important;
+    background: var(--background-primary) !important;
   }
 }
 
@@ -493,8 +491,8 @@ $green: #10B981;
 .summary-section {
   margin-top: 1rem;
   padding: 1.5rem;
-  background: #fdfdfd;
-  border: 1px solid #eee;
+  background: var(--background-primary);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
 
   .summary-layout-split {
@@ -523,7 +521,7 @@ $green: #10B981;
       .label {
         font-size: 0.75rem;
         font-weight: 700;
-        color: #6b7280;
+        color: var(--text-secondary);
         text-transform: uppercase;
         letter-spacing: 0.025em;
       }
@@ -531,7 +529,7 @@ $green: #10B981;
       .value {
         font-size: 0.875rem;
         font-weight: 600;
-        color: #1f2937;
+        color: var(--text-primary);
       }
     }
   }
@@ -552,7 +550,7 @@ $green: #10B981;
     justify-content: space-between;
     align-items: center;
     font-size: 0.9rem;
-    color: #4b5563;
+    color: var(--text-secondary);
 
     .tax-label {
       display: flex;
@@ -563,7 +561,7 @@ $green: #10B981;
 
   .summary-divider {
     height: 1px;
-    background: #e5e7eb;
+    background: var(--border-color);
     margin: 0.5rem 0;
   }
 
@@ -583,7 +581,7 @@ $green: #10B981;
   .balance-due {
     margin-top: 0.25rem;
     padding-top: 0.5rem;
-    border-top: 1px dotted #ccc;
+    border-top: 1px dotted var(--border-color);
     font-size: 1rem;
     font-weight: 700;
   }
@@ -643,13 +641,13 @@ $green: #10B981;
   .thank-you {
     font-size: 1rem;
     font-weight: 700;
-    color: #111827;
+    color: var(--text-primary);
     margin-bottom: 0.25rem;
   }
 
   .computer-gen {
     font-size: 0.75rem;
-    color: #6b7280;
+    color: var(--text-secondary);
     font-style: italic;
     margin-bottom: 1rem;
   }
@@ -662,10 +660,10 @@ $green: #10B981;
     font-size: 0.8rem;
 
     .brand-text {
-      color: #374151;
+      color: var(--text-secondary);
 
       strong {
-        color: var(--brand-cyan, #00BCD4);
+        color: var(--primary-color);
       }
     }
 
@@ -674,7 +672,7 @@ $green: #10B981;
     }
 
     .brand-link {
-      color: var(--brand-cyan, #00BCD4);
+      color: var(--primary-color);
       text-decoration: none;
       font-weight: 600;
 

@@ -299,11 +299,11 @@ export class GenerateInvoiceComponent implements OnInit {
     return s?.phone || MESSAGES.COMMON.DEFAULT_PHONE;
   }
 
-  getStoreLicense(): string {
-    if (this.existingInvoice()?.storeLicense) return this.existingInvoice()!.storeLicense!;
+  getStoreGSTNumber(): string {
+    if (this.existingInvoice()?.storeGSTNumber) return this.existingInvoice()!.storeGSTNumber!;
     const selId = this.selectedStoreId()?.toLowerCase();
     const s = this.stores().find(s => s?.id?.toLowerCase() === selId) || this.cachedStore();
-    return s?.licenseNumber || '';
+    return s?.gstNumber || '';
   }
 
   addItem(): void {

@@ -23,7 +23,7 @@ export interface Invoice {
   storeName?: string;
   storePhone?: string;
   storeAddress?: string;
-  storeLicense?: string;
+  storeGSTNumber?: string;
   invoiceShareToken?: string;
 }
 

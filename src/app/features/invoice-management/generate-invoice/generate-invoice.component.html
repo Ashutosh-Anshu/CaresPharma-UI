@@ -38,8 +38,8 @@
           <p class="company-detail">{{ getStoreAddress() }}</p>
           }
           <p class="company-detail">Phone: {{ getStorePhone() }}</p>
-          @if (getStoreLicense()) {
-          <p class="company-detail">License: {{ getStoreLicense() }}</p>
+          @if (getStoreGSTNumber()) {
+          <p class="company-detail">GST Number: {{ getStoreGSTNumber() }}</p>
           }
         </div>
         <div class="invoice-meta">
@@ -177,7 +177,7 @@
               <td style="text-align:right !important;">{{ item.rate | currency:'INR':'symbol' }}</td>
               <td style="text-align:right !important;">
                 {{ (getItemTotal(item) - getItemTaxableValue(item)) | currency:'INR':'symbol' }}
-                <small class="text-gray-500">({{ item.taxPercent }}%)</small>
+                <small class="text-secondary">({{ item.taxPercent }}%)</small>
               </td>
               <td class="font-bold" style="text-align:right !important;">{{ getItemTotal(item) | currency:'INR':'symbol'
                 }}</td>

@@ -83,7 +83,7 @@ export class OwnerDashboardComponent implements OnInit {
         this.storeForm = this.fb.group({
             name: ['', Validators.required],
             phone: ['', [Validators.required, phoneNumberValidator()]],
-            licenseNumber: ['', Validators.required],
+            gstNumber: ['', Validators.required],
             addressLine: ['', Validators.required],
             city: ['', Validators.required],
             postalCode: ['', [Validators.required, Validators.pattern(/^\d{5,6}$/)]],
