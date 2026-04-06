@@ -84,10 +84,6 @@ export class InvoiceManagementComponent implements OnInit {
     });
   }
 
-  goToGenerateInvoice(): void {
-    this.router.navigate(['/invoice-management/generate']);
-  }
-
   onActionExecuted(event: { id: string; data: Invoice }): void {
     if (event.id === 'print') {
       this.toastService.info(MESSAGES.INVOICE_MANAGEMENT.MESSAGES.PRINT_STARTED, MESSAGES.INVOICE_MANAGEMENT.MESSAGES.PRINT_PREPARING);

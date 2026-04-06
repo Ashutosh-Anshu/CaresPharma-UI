@@ -48,8 +48,8 @@ export const AdminSidebarMenuItems: NavMenuItem[] = [
     position: "top",
   },
   {
-    title: "Invoice Management",
-    href: "/invoice-management",
+    title: "Generate Invoice",
+    href: "/generate-invoice",
     icon: "pi pi-file-edit",
     position: "top",
   },
@@ -158,8 +158,8 @@ export const StoreStaffSidebarMenuItems: NavMenuItem[] = [
     position: "top",
   },
   {
-    title: "Billing management",
-    href: "/invoice-management",
+    title: "Generate Invoice",
+    href: "/generate-invoice",
     icon: "pi pi-calculator",
     position: "top",
   },

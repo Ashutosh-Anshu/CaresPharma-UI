@@ -123,8 +123,8 @@ export const MESSAGES = {
     EXPORT_EXCEL: "Export Excel",
   },
   INVOICE_MANAGEMENT: {
-    TITLE: "Invoice Management",
-    SUBTITLE: "Generate, view and manage your invoices",
+    TITLE: "Generate Invoice",
+    SUBTITLE: "View and manage your sales history",
     GENERATE_BTN: "Generate Invoice",
     STORE_REQUIRED_TOOLTIP: "Add a store in your Dashboard first",
     COLUMNS: {

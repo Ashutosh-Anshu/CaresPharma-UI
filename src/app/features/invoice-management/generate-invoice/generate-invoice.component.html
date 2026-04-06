@@ -4,18 +4,6 @@
 
   <div class="invoice-container" id="invoice-content">
 
-    <!-- Back Button (hide in print) -->
-    <div class="nav-bar no-print">
-      <button pButton icon="pi pi-arrow-left" [label]="messages.COMMON.BACK" class="p-button-text back-btn"
-        (click)="goBack()"></button>
-      @if (existingInvoice()) {
-      <div class="nav-actions">
-        <p-button [label]="messages.INVOICE_MANAGEMENT.ACTIONS.PRINT" icon="pi pi-print"
-          styleClass="p-button-outlined print-action-btn" (onClick)="printInvoice()"></p-button>
-      </div>
-      }
-    </div>
-
     <!-- Invoice Card -->
     <div class="invoice-card">
 
@@ -298,6 +286,24 @@
         <div class="action-bar no-print">
           <p-button [label]="messages.GENERATE_INVOICE.SAVE_PRINT" icon="pi pi-print" [loading]="saving()"
             (onClick)="saveAndPrint()" styleClass="save-btn">
+          </p-button>
+        </div>
+        }
+
+        <!-- Post-Save Actions (View Mode) -->
+        @if (isViewMode() && existingInvoice()) {
+        <div class="action-bar view-action-bar no-print">
+          <p-button
+            label="Share via WhatsApp"
+            icon="pi pi-whatsapp"
+            styleClass="whatsapp-share-btn"
+            (onClick)="shareViaWhatsApp()">
+          </p-button>
+          <p-button
+            label="New Invoice"
+            icon="pi pi-plus"
+            styleClass="p-button-outlined new-invoice-btn"
+            (onClick)="createNew()">
           </p-button>
         </div>
         }

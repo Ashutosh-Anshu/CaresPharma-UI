@@ -4,16 +4,7 @@
 
   <div class="invoice-mgmt-container">
     <!-- Header -->
-    <div class="page-header">
-      <div class="header-left">
-        <p class="page-subtitle">{{ messages.INVOICE_MANAGEMENT.SUBTITLE }}</p>
-      </div>
-      <p-button [label]="messages.INVOICE_MANAGEMENT.GENERATE_BTN" icon="pi pi-plus" (onClick)="goToGenerateInvoice()"
-        styleClass="generate-btn"
-        [disabled]="!hasStores()"
-        [pTooltip]="!hasStores() ? messages.INVOICE_MANAGEMENT.STORE_REQUIRED_TOOLTIP : ''">
-      </p-button>
-    </div>
+    <div class="header-spacing" style="padding-top: 10px;"></div>
 
     <!-- Grid -->
     <div class="grid-section">

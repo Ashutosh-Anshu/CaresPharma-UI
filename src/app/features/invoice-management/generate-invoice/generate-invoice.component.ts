@@ -11,6 +11,7 @@ import { BillingStatus, GenerateInvoiceRequest, Invoice, PaymentMode } from '../
 import { NumberToWordsUtil } from '../../../core/utils/number-to-words.util';
 import { Store } from '../../../core/models/store/store.model';
 import { MESSAGES } from '../../../core/constants/messages.const';
+import { environment } from '../../../../environments/environment';
 
 interface CartItem {
   name: string;
@@ -255,8 +256,6 @@ export class GenerateInvoiceComponent implements OnInit {
     this.toastService.error(MESSAGES.COMMON.ERROR, message);
     if (this.silentDownload) {
       this.onDownloadComplete.emit(false);
-    } else {
-      this.goBack();
     }
   }
 
@@ -393,7 +392,7 @@ export class GenerateInvoiceComponent implements OnInit {
           this.toastService.success(MESSAGES.COMMON.SUCCESS, MESSAGES.GENERATE_INVOICE.MESSAGES.GENERATE_SUCCESS);
           this.existingInvoice.set(res.data);
           this.isViewMode.set(true);
-          setTimeout(() => this.downloadPdf(), 500);
+          setTimeout(() => this.printInvoice(), 500);
         }
       },
       error: (err) => {
@@ -429,8 +428,6 @@ export class GenerateInvoiceComponent implements OnInit {
         
         if (this.silentDownload) {
           this.onDownloadComplete.emit(true);
-        } else {
-          setTimeout(() => this.goBack(), 600);
         }
       },
       error: (err) => {
@@ -467,8 +464,6 @@ export class GenerateInvoiceComponent implements OnInit {
               
               if (this.silentPrint) {
                 this.onDownloadComplete.emit(true);
-              } else if (!this.silentDownload) {
-                this.goBack();
               }
             }, 1000);
           }, 500);
@@ -484,8 +479,40 @@ export class GenerateInvoiceComponent implements OnInit {
     });
   }
 
-  goBack(): void {
-    this.router.navigate(['/invoice-management']);
+  shareViaWhatsApp(): void {
+    const invoice = this.existingInvoice();
+    if (!invoice) return;
+
+    const date = new Date(invoice.billingDate).toLocaleDateString('en-IN', {
+      day: '2-digit', month: 'short', year: 'numeric'
+    });
+
+    const storeName = invoice.storeName || 'our store';
+    const baseUrl = environment.apiUrl.replace('/api', '');
+    const publicLink = `${baseUrl}/api/public-invoice/${invoice.invoiceShareToken}/pdf`;
+
+    const message = [
+      `Dear *${invoice.customerName}*,`,
+      ``,
+      `Greetings from *${storeName}*.`,
+      `Your invoice for the recent purchase is ready.`,
+      ``,
+      `*Invoice No:* #${invoice.invoiceNumber}`,
+      `*Date:* ${date}`,
+      `*Total Amount:* Rs.${invoice.grandTotal.toFixed(2)}`,
+      ``,
+      `View & Download your Invoice:`,
+      `${publicLink}`,
+      ``,
+      `_Powered by CaresPharma_`
+    ].join('\n');
+
+    const phone = invoice.customerContact?.replace(/\D/g, '') || '';
+    const url = phone
+      ? `https://wa.me/${phone}?text=${encodeURIComponent(message)}`
+      : `https://wa.me/?text=${encodeURIComponent(message)}`;
+
+    window.open(url, '_blank');
   }
 
   createNew(): void {
