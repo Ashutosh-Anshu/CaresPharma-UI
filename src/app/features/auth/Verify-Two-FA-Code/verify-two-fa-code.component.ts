@@ -71,7 +71,13 @@ export class VerifyTwoFACodeComponent implements OnInit, OnDestroy {
           this.submitted = true;
           this.loading = false;
           this.success = MESSAGES.AUTH.CODE_VERIFIED;
-          setTimeout(() => this.router.navigate(["/dashboard"]), 1200);
+
+          const role = this.authService.getRole()?.toLowerCase();
+          const targetDashboard = role === 'superadmin' 
+            ? '/super-admin/dashboard' 
+            : '/owner-dashboard';
+
+          setTimeout(() => this.router.navigate([targetDashboard]), 1200);
         },
         error: (err) => {
           this.loading = false;

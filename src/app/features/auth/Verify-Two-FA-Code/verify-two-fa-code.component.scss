@@ -1,48 +1,63 @@
 .auth-page-sec {
-  min-height: 100vh;
+  min-height: calc(100vh - 80px); /* Account for navbar if present */
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--background-secondary);
-  padding: 1.5rem;
+  background-color: var(--background-secondary, #f3f4f6);
+  padding: clamp(1rem, 5vw, 3rem);
   font-family: "Poppins", sans-serif;
   transition: background-color 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  margin-top: 2rem; /* Add breathing room from top */
+
+  /* Subtle background pattern/blob for premium feel */
+  &::before {
+    content: '';
+    position: absolute;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, rgba(25, 182, 230, 0.08) 0%, transparent 70%);
+    top: -20%;
+    left: -10%;
+    pointer-events: none;
+    z-index: 0;
+  }
 }
 
 .auth-container {
   width: 100%;
-  max-width: 500px;
+  max-width: 520px;
+  position: relative;
+  z-index: 1;
 }
 
 .auth-card {
-  background: var(--background-primary);
+  background: var(--background-primary, #ffffff);
   border-radius: 24px;
-  padding: 3rem 2.5rem;
-  box-shadow: var(--shadow-heavy);
-  border: 1px solid var(--border-color);
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 5vw, 3rem);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.05), border 1px solid rgba(255, 255, 255, 0.5);
+  border: 1px solid var(--border-color, #e5e7eb);
   width: 100%;
   position: relative;
   overflow: hidden;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   transition: all 0.3s ease;
-
-  @media (max-width: 576px) {
-    padding: 2.5rem 1.5rem;
-    border-radius: 20px;
-  }
 }
 
 .auth-brand {
-  margin-bottom: 2.5rem;
+  margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
   text-align: center;
   display: flex;
   justify-content: center;
 
   .brand-pill {
-    background: #19B6E6 !important; // Exact cyan from navbar/image
+    background: linear-gradient(135deg, #19B6E6, #0e8fc0) !important;
     color: #ffffff !important;
-    padding: 0.6rem 2.8rem;
+    padding: clamp(0.5rem, 2vw, 0.75rem) clamp(1.5rem, 4vw, 2.5rem);
     border-radius: 50px;
-    box-shadow: 0 4px 15px rgba(25, 182, 230, 0.2);
+    box-shadow: 0 4px 15px rgba(25, 182, 230, 0.25);
     display: inline-flex;
     align-items: baseline;
     gap: 0;
@@ -50,46 +65,49 @@
     cursor: default;
 
     .brand-m {
-      font-size: 1.2rem;
-      font-weight: 500;
+      font-size: clamp(1rem, 3vw, 1.25rem);
+      font-weight: 600;
       line-height: 1;
-      letter-spacing: -2px;
+      letter-spacing: -1px;
     }
 
     .brand-rest {
-      font-size: 1.2rem;
+      font-size: clamp(1rem, 3vw, 1.25rem);
       font-weight: 500;
       line-height: 1;
-      letter-spacing: -1px;
-      margin-left: -3px; 
+      letter-spacing: -0.5px;
     }
 
     &:hover {
-      transform: scale(1.02);
-      box-shadow: 0 8px 30px rgba(25, 182, 230, 0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(25, 182, 230, 0.35);
     }
   }
 }
 
 .auth-header {
   text-align: center;
-  margin-bottom: 2.5rem;
+  margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
 
   .auth-title {
-    font-size: 1.75rem;
+    font-size: clamp(1.5rem, 5vw, 1.875rem);
     font-weight: 700;
     color: var(--text-primary);
     margin-bottom: 0.75rem;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
   }
 
   .auth-subtitle {
-    font-size: 0.95rem;
+    font-size: clamp(0.875rem, 2.5vw, 0.95rem);
     color: var(--text-secondary);
     line-height: 1.6;
 
     .user-email {
-      color: var(--primary-color);
+      color: var(--primary-color, #19B6E6);
       font-weight: 600;
+      word-break: break-word; /* Avoid breaking mid-letter unless necessary */
+      display: inline-block; /* Helps prevent awkward wrapping line-breaks */
     }
   }
 }
@@ -101,13 +119,15 @@
     padding: 1rem 1.25rem;
     border-radius: 12px;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 12px;
     font-size: 0.9rem;
     font-weight: 500;
+    line-height: 1.4;
 
     i {
       font-size: 1.1rem;
+      margin-top: 2px;
     }
   }
 
@@ -119,56 +139,56 @@
 
   .alert-success {
     background: rgba(30, 192, 38, 0.08);
-    color: var(--success-color);
+    color: var(--success-color, #1ec026);
     border: 1px solid rgba(30, 192, 38, 0.15);
   }
 }
 
 .auth-form {
   .otp-group {
-    margin-bottom: 2.5rem;
+    margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
     text-align: center;
 
     .otp-container {
       display: flex;
       justify-content: center;
       margin-bottom: 1rem;
+      width: 100%;
 
       :host ::ng-deep {
         .p-inputotp {
-          gap: 10px;
+          display: flex;
+          gap: clamp(4px, 2vw, 12px);
+          justify-content: center;
+          width: 100%;
         }
 
         .p-inputotp-input {
-          width: 54px !important;
-          height: 64px !important;
-          font-size: 1.75rem !important;
+          /* Fluid sizing for OTP inputs: highly responsive */
+          width: clamp(35px, 12vw, 56px) !important;
+          height: clamp(45px, 15vw, 68px) !important;
+          font-size: clamp(1.25rem, 5vw, 1.75rem) !important;
           font-weight: 700;
-          border-radius: 14px !important;
+          border-radius: clamp(8px, 2vw, 14px) !important;
           border: 2px solid var(--border-color) !important;
           background: var(--background-light) !important;
           color: var(--text-primary) !important;
-          transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+          transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
           text-align: center;
+          padding: 0;
 
           &:focus {
-            border-color: var(--primary-color) !important;
+            border-color: var(--primary-color, #19B6E6) !important;
             box-shadow: 0 0 0 4px rgba(25, 182, 230, 0.15) !important;
-            transform: translateY(-2px);
+            transform: translateY(-3px);
             background: var(--background-primary) !important;
-          }
-
-          @media (max-width: 480px) {
-            width: 44px !important;
-            height: 54px !important;
-            font-size: 1.5rem !important;
           }
         }
       }
     }
 
     .otp-hint {
-      font-size: 0.85rem;
+      font-size: clamp(0.75rem, 2vw, 0.85rem);
       color: var(--text-secondary);
       opacity: 0.8;
     }
@@ -176,20 +196,20 @@
 
   .verify-btn {
     width: 100% !important;
-    padding: 1rem !important;
+    height: clamp(48px, 12vw, 56px) !important;
     border-radius: 14px !important;
-    background: var(--primary-color) !important;
+    background: var(--primary-color, #19B6E6) !important;
     border: none !important;
     font-weight: 600 !important;
-    font-size: 1.05rem !important;
+    font-size: clamp(0.95rem, 3vw, 1.05rem) !important;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 56px;
+    gap: 8px;
 
     &:hover:not(:disabled) {
-      background: var(--primary-hover) !important;
+      background: var(--primary-hover, #159abf) !important;
       transform: translateY(-2px);
       box-shadow: 0 10px 20px rgba(25, 182, 230, 0.25) !important;
     }
@@ -197,31 +217,29 @@
     &:disabled {
       opacity: 0.6;
       cursor: not-allowed;
-    }
-
-    .mr-2 {
-      margin-right: 0.5rem;
+      transform: none !important;
+      box-shadow: none !important;
     }
   }
 }
 
 .resend-section {
   text-align: center;
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border-color);
+  margin-top: clamp(1.5rem, 4vw, 2rem);
+  padding-top: clamp(1rem, 3vw, 1.5rem);
+  border-top: 1px dashed var(--border-color);
 
   p {
-    font-size: 0.9rem;
+    font-size: clamp(0.8rem, 2.5vw, 0.9rem);
     color: var(--text-secondary);
     margin-bottom: 1rem;
   }
 
   .resend-action-btn {
     width: 100% !important;
-    padding: 0.75rem 1.5rem !important;
+    height: clamp(44px, 10vw, 48px) !important;
     border-radius: 12px !important;
-    font-size: 0.95rem !important;
+    font-size: clamp(0.85rem, 2.5vw, 0.95rem) !important;
     font-weight: 600 !important;
     display: flex;
     align-items: center;
@@ -229,8 +247,8 @@
     gap: 8px;
     transition: all 0.3s ease !important;
     background: transparent !important;
-    color: var(--primary-color) !important;
-    border: 1px solid var(--primary-color) !important;
+    color: var(--primary-color, #19B6E6) !important;
+    border: 1.5px solid var(--primary-color, #19B6E6) !important;
 
     &:hover:not(:disabled) {
       background: rgba(25, 182, 230, 0.05) !important;
@@ -239,14 +257,13 @@
 
     &.cooldown-active {
       background: var(--background-light) !important;
-      color: var(--primary-color) !important; // Match application theme color
+      color: var(--text-secondary) !important;
       border: 1px solid var(--border-color) !important;
-      opacity: 0.7;
+      opacity: 0.8;
       cursor: not-allowed;
 
-      span,
-      i {
-        color: var(--primary-color) !important;
+      span, i {
+        color: inherit !important;
       }
     }
   }
@@ -267,7 +284,7 @@
     transition: all 0.2s ease;
 
     &:hover {
-      color: var(--primary-color);
+      color: var(--primary-color, #19B6E6);
       transform: translateX(-4px);
     }
   }
@@ -288,7 +305,7 @@
   .success-icon {
     width: 100%;
     height: 100%;
-    background: var(--success-color);
+    background: var(--success-color, #1ec026);
     color: white;
     border-radius: 50%;
     display: flex;
@@ -297,7 +314,7 @@
     font-size: 2.5rem;
     position: relative;
     z-index: 2;
-    box-shadow: 0 10px 20px rgba(30, 192, 38, 0.2);
+    box-shadow: 0 10px 25px rgba(30, 192, 38, 0.25);
   }
 
   .success-ripple {
@@ -306,124 +323,99 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: var(--success-color);
+    background: var(--success-color, #1ec026);
     border-radius: 50%;
-    animation: ripple 2s infinite;
+    animation: ripple 2s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
     opacity: 0.3;
   }
 
   h3 {
-    font-size: 1.75rem;
+    font-size: clamp(1.5rem, 5vw, 1.75rem);
     font-weight: 700;
     color: var(--text-primary);
     margin-bottom: 1rem;
+    letter-spacing: -0.5px;
   }
 
   p {
     color: var(--text-secondary);
     margin-bottom: 2.5rem;
+    font-size: clamp(0.9rem, 3vw, 1rem);
   }
 
   .loading-bar {
     width: 100%;
     height: 6px;
-    background: var(--background-light);
+    background: var(--border-color);
     border-radius: 3px;
     overflow: hidden;
 
     .loading-progress {
       width: 0%;
       height: 100%;
-      background: var(--success-color);
-      animation: progress 1.2s ease-in forwards;
+      background: var(--success-color, #1ec026);
+      animation: progress 1.2s ease-in-out forwards;
     }
   }
 }
 
 // Animations
 @keyframes ripple {
-  0% {
-    transform: scale(1);
-    opacity: 0.4;
-  }
-
-  100% {
-    transform: scale(1.6);
-    opacity: 0;
-  }
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(1.8); opacity: 0; }
 }
 
 @keyframes progress {
-  0% {
-    width: 0%;
-  }
-
-  100% {
-    width: 100%;
-  }
+  0% { width: 0%; }
+  100% { width: 100%; }
 }
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateX(-10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
 @keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.9);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
 }
 
-.fade-in {
-  animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.slide-in {
-  animation: slideIn 0.4s ease-out;
-}
-
-.scale-in {
-  animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
+.fade-in { animation: fadeIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.slide-in { animation: slideIn 0.4s ease-out; }
+.scale-in { animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
 
 // Dark Mode Overrides
-[data-theme="dark"] {
+[data-theme="dark"], :host-context([data-theme="dark"]) {
   .auth-card {
-    background: #1e1e1e;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    background: rgba(30, 30, 30, 0.85); /* Glassmorphism for dark mode */
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
   }
 
   .auth-brand .brand-pill {
-    background: var(--primary-color);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(135deg, rgba(25, 182, 230, 0.9), rgba(14, 143, 192, 0.9)) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+
+  .auth-form .otp-group .otp-container :host ::ng-deep .p-inputotp-input {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    color: #f3f4f6 !important;
+    
+    &:focus {
+      background: rgba(255, 255, 255, 0.1) !important;
+      border-color: var(--primary-color) !important;
+      box-shadow: 0 0 0 4px rgba(25, 182, 230, 0.2) !important;
+    }
   }
 
   .resend-section .resend-action-btn.cooldown-active {
-    background: rgba(255, 255, 255, 0.05) !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
   }
-}
+}
