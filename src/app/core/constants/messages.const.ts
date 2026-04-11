@@ -19,6 +19,7 @@ export const MESSAGES = {
     LOGOUT_FAILED: "Logout failed",
     LOGOUT_SUCCESS: "Logout successful",
     OWNER_EMAIL_ALREADY_EXISTS: "Owner associated with this email already exists",
+    EMAIL_NOT_VERIFIED: "Please verify your email to login",
     SUBSCRIPTION_REQUIRED: "You do not have an active subscription plan. Please select a plan to continue accessing the platform.",
     USER_NOT_FOUND: "Invalid email or password. Please check your credentials and try again.",
     LOGIN_FAILED: "Login failed.",

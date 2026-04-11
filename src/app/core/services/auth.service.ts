@@ -109,10 +109,14 @@ export class AuthService {
     );
   }
 
-  verifyCode(request: Verify2FACodeRequest): Observable<LoginResponse> {
+  verifyCode(request: Verify2FACodeRequest, bAutoLogin: boolean = true): Observable<LoginResponse> {
     return this.apiService
       .post<LoginResponse>(this.authEndpoints.verifyCode, request)
-      .pipe(tap((res) => this.handleSuccessfulAuth(res)));
+      .pipe(tap((res) => {
+        if (bAutoLogin) {
+          this.handleSuccessfulAuth(res);
+        }
+      }));
   }
 
   forgotPassword(

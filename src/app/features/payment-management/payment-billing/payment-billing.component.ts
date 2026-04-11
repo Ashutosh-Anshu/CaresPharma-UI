@@ -176,6 +176,6 @@ export class PaymentBillingComponent implements OnInit {
   }
 
   goToPricing() {
-    this.router.navigate(['/pricing']);
+    this.router.navigate(['/pricing'], { queryParams: { ownerId: this.ownerId } });
   }
 }

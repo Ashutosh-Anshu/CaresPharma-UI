@@ -75,9 +75,19 @@ export class LoginComponent {
           
           if (this.error === MESSAGES.AUTH.SUBSCRIPTION_REQUIRED) {
             const ownerId = err?.ownerId || err?.error?.ownerId;
+            this.toastService.info('Subscription Required', 'Redirecting you to complete your checkout...');
             setTimeout(() => {
-              this.router.navigate(['/pricing'], { queryParams: { ownerId } });
-            }, 3000);
+              this.router.navigate(['/payment-management/payment-billing'], { 
+                queryParams: { plan: 'Basic', ownerId: ownerId } 
+              });
+            }, 1000);
+          } else if (this.error === MESSAGES.AUTH.EMAIL_NOT_VERIFIED) {
+            const payloadEmail = this.loginForm.get('email')?.value;
+            setTimeout(() => {
+              this.router.navigate(['/account/verify-account'], { 
+                queryParams: { email: payloadEmail }
+              });
+            }, 2000);
           }
         },
       });

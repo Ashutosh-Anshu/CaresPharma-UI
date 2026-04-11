@@ -66,7 +66,9 @@ export class OwnerRegistrationComponent implements OnInit {
         );
 
         this.ownerRegistrationForm.reset();
-        this.router.navigate(['/payment-management/payment-billing'], { queryParams: { plan: 'Basic', ownerId: res.data } });
+        this.router.navigate(['/account/verify-account'], { 
+          queryParams: { email: payload.email, ownerId: res.data } 
+        });
       },
       error: (err) => {
         this.error = Array.isArray(err.messages) ? err.messages[0] : (err.message || 'Registration failed');
