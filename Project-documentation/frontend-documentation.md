@@ -24,7 +24,7 @@ The application is heavily modularized, separating functional areas into dedicat
   </tr>
   <tr>
     <td style="padding: 12px; border-bottom: 1px solid #f1f2f6; font-weight: bold; color: #2f3542;">🔐 Auth</td>
-    <td style="padding: 12px; border-bottom: 1px solid #f1f2f6;">Login handling, session storage, password visibility toggles, and beautifully designed 2FA OTP forms.</td>
+    <td style="padding: 12px; border-bottom: 1px solid #f1f2f6;">Login handling, session storage, password visibility toggles, and beautifully designed account verification OTP forms.</td>
   </tr>
   <tr>
     <td style="padding: 12px; border-bottom: 1px solid #f1f2f6; font-weight: bold; color: #2f3542;">📊 Dashboard</td>

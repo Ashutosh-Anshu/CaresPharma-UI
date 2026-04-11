@@ -17,8 +17,8 @@ The software includes a rich UI with dedicated support channels, a completely re
 ## 🌟 Core System Features
 
 <div style="background-color: #e3f2fd; padding: 15px 20px; border-left: 5px solid #1976d2; border-radius: 6px; margin-bottom: 15px; color: #0d47a1;">
-  <h4 style="margin: 0 0 5px 0;">🔒 Security & Multi-Tenancy (2FA)</h4>
-  <p style="margin: 0; font-size: 0.95em;">Data is securely isolated using <code>OwnerId</code> context filtering. Logins are protected via Two-Factor Authentication (OTP sent via SMTP background jobs).</p>
+  <h4 style="margin: 0 0 5px 0;">🔒 Security & Multi-Tenancy (Account Verification)</h4>
+  <p style="margin: 0; font-size: 0.95em;">Data is securely isolated using <code>OwnerId</code> context filtering. New accounts are protected via a mandatory SMTP-validated 6-digit OTP verification during onboarding.</p>
 </div>
 
 <div style="background-color: #fbe9e7; padding: 15px 20px; border-left: 5px solid #d84315; border-radius: 6px; margin-bottom: 15px; color: #bf360c;">
@@ -56,8 +56,7 @@ Below is the seamless, chronological journey of a pharmacy owner accessing the p
 4. **Native Sign-In Frame**: Elegant dark-themed credentials entry.
 <br>![Sign In Details](./assets/sign-in.jpg)
 
-5. **2FA Verification Protocol**: Advanced security layer requiring SMTP validated 6-digit OTP codes.
-<br>![2FA Security Step](./assets/2fa-verification.jpg)
+5. **Account Verification**: Secure onboarding step requiring SMTP validated 6-digit OTP codes to confirm email ownership before payment.
 
 6. **Secure Checkout Console**: PCI-compliant, 256-bit SSL encrypted invoice checkout screen confirming the active Enterprise plans.
 <br>![Order Summary Checkout](./assets/checkout.jpg)
