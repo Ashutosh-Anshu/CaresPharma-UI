@@ -7,6 +7,7 @@ import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { MenubarModule } from 'primeng/menubar';
 import { ToggleButtonModule } from 'primeng/togglebutton';
+import { DialogModule } from 'primeng/dialog';
 import { MenuItem } from 'primeng/api';
 import { ThemeService } from '../services/theme.service';
 import { SharedModule } from '../../shared/shared.module';
@@ -16,7 +17,7 @@ import { SubscriptionPlan, SubscriptionPlanType } from '../models';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, ButtonModule, CardModule, MenubarModule, ToggleButtonModule, SharedModule],
+  imports: [CommonModule, FormsModule, RouterModule, ButtonModule, CardModule, MenubarModule, ToggleButtonModule, DialogModule, SharedModule],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })
@@ -25,6 +26,8 @@ export class HomeComponent implements OnInit {
   private subscriptionPlanService = inject(SubscriptionPlanService);
   private router = inject(Router);
   public themeService = inject(ThemeService);
+
+  showFeaturePopup = false;
 
   pricingPlans: any[] = [];
   isLoading = true;
@@ -199,5 +202,9 @@ export class HomeComponent implements OnInit {
 
   toggleMobileMenu() {
     this.mobileMenuOpen = !this.mobileMenuOpen;
+  }
+
+  onFeatureClick() {
+    this.showFeaturePopup = true;
   }
 }

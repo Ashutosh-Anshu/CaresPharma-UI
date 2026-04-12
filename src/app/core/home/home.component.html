@@ -17,10 +17,10 @@
       </p>
 
       <div class="hero-buttons-pair animate-fadeIn">
-        <p-button label="Start Free Trial" class="solid-btn-pill"></p-button>
-        <button class="watch-demo-link">
-          <div class="play-icon"><i class="pi pi-play-circle"></i></div>
-          <span>Watch Demo</span>
+        <p-button label="Start Free Trial" class="solid-btn-pill" (onClick)="onFeatureClick()"></p-button>
+        <button class="watch-demo-link" (click)="onFeatureClick()">
+          <div class="play-icon"><i class="pi pi-calendar-plus"></i></div>
+          <span>Book Demo Today</span>
         </button>
       </div>
     </div>
@@ -116,8 +116,8 @@
       <div class="about-content">
         <h3 class="about-tag">About Our Vision</h3>
         <h2 class="about-quote">
-          "At CaresPharma, we believe that <span class="highlight">technology</span> should be the heartbeat of every 
-          successful pharmacy. Our mission is to <span class="highlight">simplify complexity</span> and empower 
+          "At CaresPharma, we believe that <span class="highlight">technology</span> should be the heartbeat of every
+          successful pharmacy. Our mission is to <span class="highlight">simplify complexity</span> and empower
           healthcare professionals with tools that work as hard as they do."
         </h2>
         <div class="quote-author">
@@ -221,3 +221,28 @@
     </div>
   </div>
 </section>
+
+<!-- Feature Coming Soon Dialog -->
+<p-dialog [(visible)]="showFeaturePopup" [modal]="true" [showHeader]="false" [closable]="false"
+  [style]="{ width: '90vw', maxWidth: '400px', background: 'var(--background-secondary)', borderRadius: '24px', overflow: 'hidden' }"
+  [draggable]="false" [resizable]="false" [dismissableMask]="true">
+  <div style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: clamp(24px, 6vw, 40px) clamp(16px, 4vw, 32px);">
+
+    <div
+      style="width: clamp(60px, 15vw, 80px); height: clamp(60px, 15vw, 80px); background: rgba(0, 188, 212, 0.1); border: 1px solid rgba(0, 188, 212, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: clamp(16px, 4vw, 24px);">
+      <i class="pi pi-sparkles" style="color: #00BCD4; font-size: clamp(1.6rem, 5vw, 2.2rem);"></i>
+    </div>
+
+    <h3
+      style="font-size: clamp(1.3rem, 5vw, 1.6rem); font-weight: 900; margin-bottom: 12px; color: var(--text-primary); letter-spacing: -0.02em; margin-top: 0;">
+      Coming Soon</h3>
+
+    <p
+      style="font-size: clamp(0.95rem, 3.5vw, 1.05rem); color: var(--text-secondary); line-height: 1.5; margin-bottom: clamp(24px, 5vw, 36px); max-width: 280px; font-weight: 500; margin-top: 0;">
+      We are currently working on this feature. Please check back later.. Thank You! 😊
+    </p>
+
+    <p-button label="Got It" (onClick)="showFeaturePopup = false" class="primary-btn-pill w-full block"
+      [style]="{ width: '100%', paddingLeft: '40px', paddingRight: '40px' }"></p-button>
+  </div>
+</p-dialog>
