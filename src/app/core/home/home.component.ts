@@ -173,21 +173,25 @@ export class HomeComponent implements OnInit {
   ngOnInit() {
     this.loadPlans();
     
-    // Listen to route changes to handle scrolling to services
+    // Listen to route changes to handle scrolling to services or about
     this.router.events.subscribe((event) => {
       if (this.router.url.includes('/services')) {
-        this.scrollToServices();
+        this.scrollToSection('services');
+      } else if (this.router.url.includes('/about')) {
+        this.scrollToSection('about');
       }
     });
 
     // Initial check
     if (this.router.url.includes('/services')) {
-      setTimeout(() => this.scrollToServices(), 500);
+      setTimeout(() => this.scrollToSection('services'), 500);
+    } else if (this.router.url.includes('/about')) {
+      setTimeout(() => this.scrollToSection('about'), 500);
     }
   }
 
-  scrollToServices() {
-    const element = document.getElementById('services');
+  scrollToSection(id: string) {
+    const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
