@@ -20,8 +20,10 @@
           </svg>
         </div>
             @if (isOpen) {
-            <span class="brand-name" [class.no-store]="!hasStore()" (click)="hasStore() ? null : goToDashboard()">
-                {{ storeName() }}
+            <span class="brand-name" [class.no-store]="!hasStore()" (click)="hasStore() ? null : goToDashboard()" 
+                  style="font-weight: 800; letter-spacing: -0.5px;"
+                  [pTooltip]="getTooltipHtml()" [escape]="false" tooltipPosition="top">
+                <span style="color: var(--text-primary);">{{ brandPart1 }}</span><span style="color: var(--primary-color);">{{ brandPart2 }}</span>
             </span>
             }
         </div>

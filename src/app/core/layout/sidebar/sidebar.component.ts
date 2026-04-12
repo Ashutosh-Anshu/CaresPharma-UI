@@ -12,6 +12,7 @@ import {
     StoreManagerSidebarMenuItems,
     StoreStaffSidebarMenuItems
 } from '../../constants/nav-menu-items';
+import { getBrandPart1, getBrandPart2 } from '../../helpers';
 
 @Component({
     selector: 'app-sidebar',
@@ -30,18 +31,39 @@ export class SidebarComponent implements OnInit {
     private router = inject(Router);
     public user$ = this.authService.user$;
     public menuItems: NavMenuItem[] = [];
-    public storeName = signal('Add Your Store');
+    public storeName = signal('CaresPharma'); // Default to platform branding
     public hasStore = signal(false);
     private openMenus = new Set<string>();
+
+    public get brandPart1(): string {
+        return getBrandPart1(this.storeName());
+    }
+
+    public get brandPart2(): string {
+        return getBrandPart2(this.storeName());
+    }
+
+    public getTooltipHtml(): string {
+        return `<span style="color: var(--text-primary); font-weight: 800; letter-spacing: -0.5px;">${this.brandPart1}</span><span style="color: var(--primary-color); font-weight: 800; letter-spacing: -0.5px;">${this.brandPart2}</span>`;
+    }
 
     ngOnInit() {
         this.authService.user$.subscribe(user => {
             if (user && user.role) {
                 this.setMenuItems(user.role as string);
-                if (user.role?.toLowerCase() === 'admin' || user.role?.toLowerCase() === 'owner') {
+
+                if (user.role?.toLowerCase() === 'superadmin') {
+                    this.storeName.set('CaresPharma');
+                    this.hasStore.set(true); // Superadmin doesn't need to add a store
+                } else if (user.role?.toLowerCase() === 'admin' || user.role?.toLowerCase() === 'owner') {
                     this.loadStoreName();
                 }
             }
+        });
+
+        // Listen for real-time store creations to instantly update sidebar UI
+        this.storeService.storeUpdated$.subscribe(() => {
+            this.loadStoreName();
         });
     }
 
@@ -52,7 +74,7 @@ export class SidebarComponent implements OnInit {
                     this.storeName.set(res.data[0].name);
                     this.hasStore.set(true);
                 } else {
-                    this.storeName.set('Add Your Store');
+                    this.storeName.set('CaresPharma'); // Elegant fallback before store creation
                     this.hasStore.set(false);
                 }
             }

@@ -27,8 +27,6 @@
         min-height: 100vh;
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         box-sizing: border-box;
-        overflow-x: hidden; // Truncates any horizontal stretching elements on mobile
-        overflow-y: visible; // Key fix for avoiding double vertical scrollbars
     }
 
     .content-area {
