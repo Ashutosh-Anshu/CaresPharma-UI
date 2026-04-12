@@ -19,6 +19,12 @@ export const SuperAdminSidebarMenuItems: NavMenuItem[] = [
     icon: "pi pi-tag",
     position: "top",
   },
+  {
+    href: "/super-admin/demo-requests",
+    title: "Demo Requests",
+    icon: "pi pi-calendar-plus",
+    position: "top",
+  },
   // {
   //   href: "/audit-logs",
   //   title: "System Audit Logs",

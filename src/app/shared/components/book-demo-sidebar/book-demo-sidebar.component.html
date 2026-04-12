@@ -1,0 +1,76 @@
+<p-sidebar [(visible)]="visible" position="bottom" [fullScreen]="false" [showCloseIcon]="false" 
+           [dismissible]="false" [blockScroll]="false" (onHide)="onHide()" styleClass="book-demo-bottom-sheet">
+    
+    <div class="drawer-layout">
+        <button type="button" class="custom-close-btn" (click)="onHide()">
+            <i class="pi pi-times"></i>
+        </button>
+        
+        <div class="desktop-row-layout">
+            <!-- Left Side: Hero Graphic -->
+            <div class="hero-image-container">
+                <img src="assets/images/book_demo_hero.png" alt="CaresPharma 3D Hero" class="hero-image" />
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <h3>Book Free Demo</h3>
+                    <p>Register your interest and our experts will guide you through CaresPharma.</p>
+                </div>
+            </div>
+
+            <!-- Right Side: Form -->
+            <div class="form-section">
+                <form [formGroup]="demoRequestFormData" (ngSubmit)="bookDemo()" class="p-fluid form-container">
+                    
+                    <div class="custom-fields-grid">
+                        <div class="field">
+                            <label for="name">Your Name <span class="text-red-500">*</span></label>
+                            <span class="p-input-icon-left">
+                                <i class="pi pi-user"></i>
+                                <input pInputText id="name" formControlName="requestorName" placeholder="Full name" />
+                            </span>
+                            <app-form-error [form]="demoRequestFormData" controlName="requestorName" requiredMessage="Name is required."></app-form-error>
+                        </div>
+
+                        <div class="field">
+                            <label for="phone">Phone Number <span class="text-red-500">*</span></label>
+                            <span class="p-input-icon-left">
+                                <i class="pi pi-phone"></i>
+                                <input pInputText id="phone" formControlName="phone" placeholder="+91 00000 00000" />
+                            </span>
+                            <app-form-error [form]="demoRequestFormData" controlName="phone"></app-form-error>
+                        </div>
+
+                        <div class="field">
+                            <label for="email">Email Address <span class="text-red-500">*</span></label>
+                            <span class="p-input-icon-left">
+                                <i class="pi pi-envelope"></i>
+                                <input pInputText id="email" formControlName="email" placeholder="name@pharmacy.com" />
+                            </span>
+                            <app-form-error [form]="demoRequestFormData" controlName="email" requiredMessage="Valid email required."></app-form-error>
+                        </div>
+
+                        <div class="field">
+                            <label for="pharmacy">Pharmacy / Store Name</label>
+                            <span class="p-input-icon-left">
+                                <i class="pi pi-building"></i>
+                                <input pInputText id="pharmacy" formControlName="pharmacyName" placeholder="Your medical store name" />
+                            </span>
+                        </div>
+
+                        <div class="field full-width">
+                            <label for="notes">Additional Message (Optional)</label>
+                            <textarea pInputTextarea id="notes" formControlName="notes" rows="1" 
+                                      placeholder="Tell us about your main requirements..." style="resize: none"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="footer-actions">
+                        <button pButton type="submit" label="Confirm Booking" icon="pi pi-calendar-plus" 
+                                class="p-button-primary solid-btn-pill submit-btn" [loading]="loading" [disabled]="loading || demoRequestFormData.invalid">
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</p-sidebar>

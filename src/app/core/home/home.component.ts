@@ -14,10 +14,12 @@ import { SharedModule } from '../../shared/shared.module';
 import { SubscriptionPlanService } from '../services';
 import { SubscriptionPlan, SubscriptionPlanType } from '../models';
 
+import { BookDemoSidebarComponent } from '../../shared/components/book-demo-sidebar/book-demo-sidebar.component';
+
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, ButtonModule, CardModule, MenubarModule, ToggleButtonModule, DialogModule, SharedModule],
+  imports: [CommonModule, FormsModule, RouterModule, ButtonModule, CardModule, MenubarModule, ToggleButtonModule, DialogModule, SharedModule, BookDemoSidebarComponent],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })
@@ -28,6 +30,7 @@ export class HomeComponent implements OnInit {
   public themeService = inject(ThemeService);
 
   showFeaturePopup = false;
+  showBookDemoSidebar = false;
 
   pricingPlans: any[] = [];
   isLoading = true;

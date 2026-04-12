@@ -222,5 +222,12 @@ export const MESSAGES = {
     SEND: "Send",
     CONNECTING: "Connecting...",
     DISCONNECTED: "Disconnected"
+  },
+  BOOK_DEMO: {
+    SUCCESS_SUMMARY: 'Success',
+    DEFAULT_SUCCESS_DETAIL: 'Demo request submitted successfully!',
+    ERROR_SUMMARY: 'Error',
+    DEFAULT_ERROR_DETAIL: 'Something went wrong',
+    CONNECTION_ERROR_DETAIL: 'Failed to connect to server'
   }
 };

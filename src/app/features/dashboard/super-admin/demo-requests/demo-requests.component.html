@@ -1,0 +1,14 @@
+<div class="page-container">
+    <div class="header-mb">
+        <h2>Demo Booking Requests</h2>
+        <p>Manage and track all prospective client demo requests from the platform.</p>
+    </div>
+
+    <app-generic-grid 
+        [data]="requests" 
+        [columns]="columns" 
+        [actions]="actions" 
+        [rows]="10"
+        (actionExecuted)="handleAction($event)">
+    </app-generic-grid>
+</div>

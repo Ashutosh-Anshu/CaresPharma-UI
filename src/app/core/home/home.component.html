@@ -18,11 +18,13 @@
 
       <div class="hero-buttons-pair animate-fadeIn">
         <p-button label="Start Free Trial" class="solid-btn-pill" (onClick)="onFeatureClick()"></p-button>
-        <button class="watch-demo-link" (click)="onFeatureClick()">
+        <button class="watch-demo-link" (click)="showBookDemoSidebar = true">
           <div class="play-icon"><i class="pi pi-calendar-plus"></i></div>
           <span>Book Demo Today</span>
         </button>
       </div>
+
+      <app-book-demo-sidebar [(visible)]="showBookDemoSidebar"></app-book-demo-sidebar>
     </div>
 
     <div class="hero-visual-integrated animate-slideIn">
