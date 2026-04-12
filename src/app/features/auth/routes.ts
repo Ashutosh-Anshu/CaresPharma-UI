@@ -8,6 +8,7 @@ import { VerifyAccountComponent } from "./verify-account/verify-account.componen
 
 
 export const authRoutes: Routes = [
+  { path: "", redirectTo: "login", pathMatch: "full" },
   {
     path: "login",
     title: "Login",

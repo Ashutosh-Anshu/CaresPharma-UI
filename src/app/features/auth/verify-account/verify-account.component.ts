@@ -1,5 +1,6 @@
 import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { PlatformLocation } from '@angular/common';
 import { interval, Subscription, take } from 'rxjs';
 import { AuthService, ToastService } from '../../../core/services';
 import { MESSAGES } from '../../../core/constants';
@@ -35,6 +36,8 @@ export class VerifyAccountComponent implements OnInit, OnDestroy {
   private router = inject(Router);
   private route = inject(ActivatedRoute);
 
+  private platformLocation = inject(PlatformLocation);
+
   ngOnInit(): void {
     // Read email and ownerId from query params
     this.route.queryParams.subscribe(params => {
@@ -45,6 +48,20 @@ export class VerifyAccountComponent implements OnInit, OnDestroy {
         this.error = "No email provided. Please check your verification link.";
         return;
       }
+    });
+
+    // Prevent back navigation
+    this.preventBackNavigation();
+  }
+
+  private preventBackNavigation(): void {
+    // Push current state to history
+    this.platformLocation.pushState(null, '', this.platformLocation.href);
+    
+    // Listen for popstate events (back/forward button)
+    this.platformLocation.onPopState(() => {
+      // Push state again to keep the user on the same page
+      this.platformLocation.pushState(null, '', this.platformLocation.href);
     });
   }
 

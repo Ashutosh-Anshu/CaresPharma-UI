@@ -1,11 +1,11 @@
 import { Component, inject, OnDestroy, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
 import { interval, Subscription, take } from 'rxjs';
 import { AuthService } from '../../../core/services';
 import { MESSAGES } from '../../../core/constants';
 
 import { PrimematerialModule } from '../../../core/primematerial.module';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { PlatformLocation } from '@angular/common';
 
 @Component({
   selector: 'app-verify-two-fa-code',
@@ -32,21 +32,53 @@ export class VerifyTwoFACodeComponent implements OnInit, OnDestroy {
 
   private authService = inject(AuthService);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
+  private platformLocation = inject(PlatformLocation);
 
   constructor() {
     const nav = this.router.getCurrentNavigation();
-    this.email = nav?.extras?.state?.["email"] ?? "";
-    this.token = nav?.extras?.state?.["token"] ?? "";
+    const stateEmail = nav?.extras?.state?.["email"];
+    const stateToken = nav?.extras?.state?.["token"];
+
+    if (stateEmail) {
+      this.email = stateEmail;
+      sessionStorage.setItem('auth_verify_email', stateEmail);
+    } else {
+      this.email = sessionStorage.getItem('auth_verify_email') ?? "";
+    }
+
+    if (stateToken) {
+      this.token = stateToken;
+      sessionStorage.setItem('auth_verify_token', stateToken);
+    } else {
+      this.token = sessionStorage.getItem('auth_verify_token') ?? "";
+    }
   }
 
   ngOnInit(): void {
-    // If no email, redirect back to login
+    // If no email even after checking session, check query params as fallback
     if (!this.email) {
-      this.router.navigate(["account/login"]);
-    } else {
-      // Start cooldown immediately on load
-      this.startCooldown();
+      this.email = this.route.snapshot.queryParams['email'] ?? "";
     }
+
+    // If still no email, redirect back to login
+    if (!this.email) {
+      this.router.navigate(["/account/login"]);
+      return;
+    }
+
+    // Prevent back navigation
+    this.preventBackNavigation();
+    
+    // Start cooldown immediately on load
+    this.startCooldown();
+  }
+
+  private preventBackNavigation(): void {
+    this.platformLocation.pushState(null, '', this.platformLocation.href);
+    this.platformLocation.onPopState(() => {
+      this.platformLocation.pushState(null, '', this.platformLocation.href);
+    });
   }
 
   ngOnDestroy(): void {
@@ -71,6 +103,10 @@ export class VerifyTwoFACodeComponent implements OnInit, OnDestroy {
           this.submitted = true;
           this.loading = false;
           this.success = MESSAGES.AUTH.CODE_VERIFIED;
+          
+          // Clear session persistence
+          sessionStorage.removeItem('auth_verify_email');
+          sessionStorage.removeItem('auth_verify_token');
 
           const role = this.authService.getRole()?.toLowerCase();
           const targetDashboard = role === 'superadmin' 
