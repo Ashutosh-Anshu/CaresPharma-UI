@@ -148,12 +148,21 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--primary-color);
+  background: #C1C1C1; /* Clean neutral gray */
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--primary-hover);
+  background: #A8A8A8;
+}
+
+/* Dark mode scrollbar */
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #4A4A4A;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: #606060;
 }
 
 /* Theme transition animations */

@@ -10,6 +10,7 @@ $card-radius: clamp(20px, 3vw, 36px);
   min-height: 100vh;
   padding: clamp(100px, 12vh, 160px) 0 clamp(60px, 8vh, 100px);
   background-color: var(--background-primary);
+  overflow: hidden; // Prevents "double scrollbars" while still clipping extended visuals
 
   // Grid background pattern from Home page
   background-image: 
