@@ -2,16 +2,17 @@
 <section id="home" class="hero-section">
   <div class="hero-bg-bloom bloom-1"></div>
   <div class="hero-bg-bloom bloom-2"></div>
-  
+
   <div class="hero-container">
     <div class="hero-content">
       <div class="hero-badge-minimal animate-fadeIn">⚡ Medical Inventory & Billing Specialist</div>
       <h1 class="hero-house-title animate-fadeIn">
-        Simplify your <span class="text-cyan">Inventory</span> & <span class="text-cyan">Billing</span> with CaresPharma.
+        Simplify your <span class="text-cyan">Inventory</span> & <span class="text-cyan">Billing</span> with
+        CaresPharma.
       </h1>
-      
+
       <p class="hero-lead-text animate-fadeIn">
-        Full-featured management platform for pharmacies and clinics to handle inventory, 
+        Full-featured management platform for pharmacies and clinics to handle inventory,
         billing, transaction reports, and online orders.
       </p>
 
@@ -27,7 +28,7 @@
     <div class="hero-visual-integrated animate-slideIn">
       <div class="mockup-frame-integrated">
         <img src="assets/images/hero-dashboard.png" alt="Dashboard Mockup">
-        
+
         <!-- Floating Labels -->
         <div class="integrated-label label-1">
           <i class="pi pi-wallet"></i>
@@ -75,17 +76,18 @@
 <section id="services" class="services-section">
   <div class="container">
     <div class="section-header animate-fadeIn">
-      <h3 class="section-tag">Our Ecosystem</h3>
+      <h3 class="section-tag">Our Services</h3>
       <h2 class="section-title">Built for Healthcare Excellence</h2>
-      <p class="section-subtitle">Discover how CaresPharma redefines management with professional 3D-integrated workflows for every pharmacy need.</p>
+      <p class="section-subtitle">Discover how CaresPharma redefines management with professional integrated workflows
+        for every pharmacy need.</p>
     </div>
 
     <div class="services-3d-grid">
-      <div *ngFor="let service of premiumServices; let i = index" 
-           class="service-card-3d animate-fadeIn" 
-           [style.animation-delay]="(i * 0.1) + 's'">
+      <div *ngFor="let service of premiumServices; let i = index" class="service-card-3d animate-fadeIn"
+        [style.animation-delay]="(i * 0.1) + 's'">
         <div class="card-visual-wrapper">
           <img [src]="service.image" [alt]="service.title" class="card-3d-image">
+
           <div class="card-glass-overlay"></div>
           <div class="card-glow" [style.background]="service.glowColor"></div>
         </div>

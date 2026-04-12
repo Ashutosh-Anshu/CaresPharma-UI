@@ -143,7 +143,7 @@ export class HomeComponent implements OnInit {
       title: 'Smart Inventory',
       description: 'End-to-end stock management with real-time tracking.',
       icon: 'pi pi-box',
-      image: '/assets/images/service-inventory.png',
+      image: '/assets/images/service-inventory-mixed.png',
       glowColor: 'rgba(0, 229, 255, 0.4)',
       points: ['Auto-expiry Alerts', 'Batch Management', 'Stock Optimization']
     },
@@ -151,7 +151,7 @@ export class HomeComponent implements OnInit {
       title: 'Digital Billing',
       description: 'Lightning-fast GST invoicing and payment handling.',
       icon: 'pi pi-receipt',
-      image: '/assets/images/service-billing.png',
+      image: '/assets/images/service-billing-mixed.png',
       glowColor: 'rgba(16, 185, 129, 0.4)',
       points: ['Quick Bill Generation', 'GST Compliant', 'Multiple Payment Modes']
     },
@@ -159,7 +159,7 @@ export class HomeComponent implements OnInit {
       title: 'Advanced Analytics',
       description: 'Deep data insights to grow your medical business.',
       icon: 'pi pi-chart-line',
-      image: '/assets/images/service-analytics.png',
+      image: '/assets/images/service-analytics-mixed.png',
       glowColor: 'rgba(255, 213, 79, 0.4)',
       points: ['Sales Prediction', 'Profit Analysis', 'Regulatory Reports']
     }
