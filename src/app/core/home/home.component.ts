@@ -1,5 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
@@ -29,9 +29,6 @@ export class HomeComponent implements OnInit {
   pricingPlans: any[] = [];
   isLoading = true;
 
-  ngOnInit() {
-    this.loadPlans();
-  }
 
   loadPlans() {
     this.isLoading = true;
@@ -141,8 +138,60 @@ export class HomeComponent implements OnInit {
     { name: 'HealthLink', logo: '🩺' }
   ];
 
+  premiumServices = [
+    {
+      title: 'Smart Inventory',
+      description: 'End-to-end stock management with real-time tracking.',
+      icon: 'pi pi-box',
+      image: '/assets/images/service-inventory.png',
+      glowColor: 'rgba(0, 229, 255, 0.4)',
+      points: ['Auto-expiry Alerts', 'Batch Management', 'Stock Optimization']
+    },
+    {
+      title: 'Digital Billing',
+      description: 'Lightning-fast GST invoicing and payment handling.',
+      icon: 'pi pi-receipt',
+      image: '/assets/images/service-billing.png',
+      glowColor: 'rgba(16, 185, 129, 0.4)',
+      points: ['Quick Bill Generation', 'GST Compliant', 'Multiple Payment Modes']
+    },
+    {
+      title: 'Advanced Analytics',
+      description: 'Deep data insights to grow your medical business.',
+      icon: 'pi pi-chart-line',
+      image: '/assets/images/service-analytics.png',
+      glowColor: 'rgba(255, 213, 79, 0.4)',
+      points: ['Sales Prediction', 'Profit Analysis', 'Regulatory Reports']
+    }
+  ];
+
   bannerQuote = "Empower Your Healthcare Business with Smart Digital Solutions";
   bannerSubtext = "The all-in-one management platform designed for pharmacies, clinics, and medical stores to scale their operations with ease.";
+
+  private activatedRoute = inject(ActivatedRoute);
+
+  ngOnInit() {
+    this.loadPlans();
+    
+    // Listen to route changes to handle scrolling to services
+    this.router.events.subscribe((event) => {
+      if (this.router.url.includes('/services')) {
+        this.scrollToServices();
+      }
+    });
+
+    // Initial check
+    if (this.router.url.includes('/services')) {
+      setTimeout(() => this.scrollToServices(), 500);
+    }
+  }
+
+  scrollToServices() {
+    const element = document.getElementById('services');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
 
   toggleMobileMenu() {
     this.mobileMenuOpen = !this.mobileMenuOpen;

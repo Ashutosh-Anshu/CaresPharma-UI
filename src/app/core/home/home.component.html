@@ -71,6 +71,41 @@
   </div>
 </section>
 
+<!-- Services Section -->
+<section id="services" class="services-section">
+  <div class="container">
+    <div class="section-header animate-fadeIn">
+      <h3 class="section-tag">Our Ecosystem</h3>
+      <h2 class="section-title">Built for Healthcare Excellence</h2>
+      <p class="section-subtitle">Discover how CaresPharma redefines management with professional 3D-integrated workflows for every pharmacy need.</p>
+    </div>
+
+    <div class="services-3d-grid">
+      <div *ngFor="let service of premiumServices; let i = index" 
+           class="service-card-3d animate-fadeIn" 
+           [style.animation-delay]="(i * 0.1) + 's'">
+        <div class="card-visual-wrapper">
+          <img [src]="service.image" [alt]="service.title" class="card-3d-image">
+          <div class="card-glass-overlay"></div>
+          <div class="card-glow" [style.background]="service.glowColor"></div>
+        </div>
+        <div class="card-body">
+          <div class="service-icon-pill" [style.background]="service.glowColor">
+            <i [class]="service.icon"></i>
+          </div>
+          <h3 class="service-name">{{ service.title }}</h3>
+          <p class="service-info">{{ service.description }}</p>
+          <ul class="service-feature-list">
+            <li *ngFor="let point of service.points">
+              <i class="pi pi-check-circle"></i> {{ point }}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- Features Section -->
 <section id="features" class="features-section">
   <div class="container">
