@@ -1,0 +1,30 @@
+<p-dropdown 
+  [options]="stores()" 
+  [(ngModel)]="value"
+  optionLabel="name" 
+  optionValue="id" 
+  [placeholder]="placeholder"
+  [styleClass]="styleClass"
+  [appendTo]="appendTo"
+  [filter]="true"
+  filterBy="name"
+  (onChange)="onDropdownChange($event)"
+  [loading]="loading()"
+  [showClear]="showClear"
+  class="w-full">
+  <ng-template pTemplate="selectedItem">
+    <div class="flex align-items-center gap-2" *ngIf="selectedStore()">
+      <i class="pi pi-shop text-primary"></i>
+      <span>{{ selectedStore()?.name }}</span>
+    </div>
+  </ng-template>
+  <ng-template let-store pTemplate="item">
+    <div class="flex align-items-center gap-2">
+      <i class="pi pi-shop opacity-60"></i>
+      <div class="flex flex-column">
+        <span class="font-bold">{{ store.name }}</span>
+        <small class="opacity-50 text-xs">{{ store.city }}</small>
+      </div>
+    </div>
+  </ng-template>
+</p-dropdown>

@@ -1,0 +1,184 @@
+<div class="medicine-catalog-container">
+    <p-toast></p-toast>
+
+    <!-- ─── Header ─── -->
+    <div class="header-section flex flex-column md:flex-row md:align-items-center justify-content-between gap-3 mb-5">
+        <div class="page-title-area">
+            <p class="m-0 text-color-secondary mt-1 font-medium italic opacity-70">
+                {{ messages.SUBTITLE || 'Manage your master medicine database' }}
+            </p>
+        </div>
+
+        <div class="actions flex flex-column md:flex-row align-items-stretch md:align-items-center gap-3 w-full md:w-auto">
+            <app-generic-search
+                [placeholder]="messages.SEARCH_PLACEHOLDER || 'Search medicines...'"
+                (search)="onSearch($event)"
+                class="w-full md:w-25rem"
+            ></app-generic-search>
+
+            <p-button
+                [label]="messages.ADD_BTN || 'Add Medicine'"
+                icon="pi pi-plus"
+                severity="info"
+                (onClick)="openAddDialog()"
+                styleClass="px-3 shadow-2 mob-action-btn w-full md:w-auto"
+            ></p-button>
+        </div>
+    </div>
+
+    <!-- ─── Grid Card ─── -->
+    <div class="card border-round-3xl shadow-8 surface-card overflow-hidden transition-all p-0">
+        <div class="grid-wrapper px-2 pb-2 mt-2">
+            <app-generic-grid #gridRef
+                [data]="medicines()"
+                [columns]="columns"
+                [actions]="actions"
+                [rows]="pageSize()"
+                [lazy]="true"
+                [totalRecords]="totalRecords()"
+                (onLazyLoad)="onLazyLoad($event)"
+                (actionExecuted)="onAction($event)"
+                class="medicine-grid"
+            ></app-generic-grid>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         Add Medicine Dialog
+    ══════════════════════════════════════════ -->
+        <p-dialog
+            [(visible)]="showAddDialog"
+            [header]="'Add New Medicine'"
+            [modal]="true"
+            [draggable]="false"
+            [resizable]="false"
+            position="center"
+            [dismissableMask]="true"
+            [breakpoints]="{'1200px': '70vw', '960px': '85vw', '640px': '100vw'}"
+            [style]="{width: '800px', maxWidth: '92vw', maxHeight: '92vh'}"
+            styleClass="add-medicine-dialog custom-glass-dialog p-0"
+        >
+        <form [formGroup]="medicineForm" class="medicine-form-container px-4 md:px-6 py-4 md:py-5">
+
+            <!-- ── Section 01 · Core Identity ── -->
+            <div class="form-section">
+                <div class="section-label">
+                    <span class="section-number">01</span>
+                    <span class="section-title">Core Identity</span>
+                </div>
+
+                <div class="two-col-grid">
+                    <!-- Medicine Name -->
+                    <div class="field-group">
+                        <label class="form-label">
+                            {{ messages.COLUMNS.NAME }}
+                            <span class="required-star">*</span>
+                        </label>
+                        <div class="input-icon-wrapper">
+                            <i class="pi pi-tag field-icon"></i>
+                            <input
+                                pInputText
+                                formControlName="name"
+                                placeholder="e.g. Dolo 650"
+                                class="glass-input w-full"
+                            />
+                        </div>
+                        <app-form-error [form]="medicineForm" controlName="name"></app-form-error>
+                    </div>
+
+                    <!-- Composition -->
+                    <div class="field-group">
+                        <label class="form-label">
+                            {{ messages.COLUMNS.COMPOSITION }}
+                            <span class="required-star">*</span>
+                        </label>
+                        <div class="input-icon-wrapper">
+                            <i class="pi pi-filter field-icon"></i>
+                            <input
+                                pInputText
+                                formControlName="composition"
+                                placeholder="e.g. Paracetamol 650mg"
+                                class="glass-input w-full"
+                            />
+                        </div>
+                        <app-form-error [form]="medicineForm" controlName="composition"></app-form-error>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Divider ── -->
+            <div class="section-divider"></div>
+
+            <!-- ── Section 02 · Classification ── -->
+            <div class="form-section">
+                <div class="section-label">
+                    <span class="section-number">02</span>
+                    <span class="section-title">Classification</span>
+                </div>
+
+                <div class="two-col-grid">
+                    <!-- Manufacturer -->
+                    <div class="field-group">
+                        <label class="form-label">{{ messages.COLUMNS.MANUFACTURER }}</label>
+                        <div class="input-icon-wrapper">
+                            <i class="pi pi-building field-icon"></i>
+                            <input
+                                pInputText
+                                formControlName="manufacturer"
+                                placeholder="e.g. Micro Labs Ltd."
+                                class="glass-input w-full"
+                            />
+                        </div>
+                    </div>
+
+                    <!-- Category -->
+                    <div class="field-group">
+                        <label class="form-label">{{ messages.COLUMNS.CATEGORY }}</label>
+                        <div class="input-icon-wrapper">
+                            <i class="pi pi-th-large field-icon"></i>
+                            <input
+                                pInputText
+                                formControlName="category"
+                                placeholder="e.g. Analgesic / Antibiotic"
+                                class="glass-input w-full"
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Description – full width inside section 02 -->
+                <div class="field-group mt-4">
+                    <label class="form-label">{{ messages.COLUMNS.DESCRIPTION }}</label>
+                    <textarea
+                        rows="3"
+                        pInputTextarea
+                        formControlName="description"
+                        placeholder="Additional details about dosage, usage, or notes..."
+                        class="glass-input glass-textarea w-full no-scrollbar"
+                    ></textarea>
+                </div>
+            </div>
+
+            <!-- ── Footer Actions ── -->
+            <div class="dialog-footer">
+                <p-button
+                    [label]="commonMessages.CANCEL"
+                    [text]="true"
+                    severity="secondary"
+                    (onClick)="showAddDialog.set(false)"
+                    styleClass="cancel-btn"
+                ></p-button>
+
+                <p-button
+                    [label]="commonMessages.SAVE"
+                    icon="pi pi-check"
+                    severity="info"
+                    (onClick)="saveMedicine()"
+                    [loading]="isSubmitting()"
+                    styleClass="save-btn"
+                ></p-button>
+            </div>
+
+        </form>
+    </p-dialog>
+</div>

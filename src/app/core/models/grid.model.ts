@@ -14,3 +14,9 @@ export interface GridAction {
     severity?: 'success' | 'info' | 'warn' | 'danger' | 'help' | 'primary' | 'secondary' | 'contrast';
     tooltip?: string;
 }
+
+export interface GridRequest {
+    pageNumber: number;
+    pageSize: number;
+    searchTerm?: string;
+}

@@ -92,15 +92,22 @@
     }
 
     .mob-action-btn {
-      height: 42px;
-      font-weight: 600;
+      height: 36px !important;
+      font-weight: 500 !important;
+      font-size: 0.85rem !important;
+      padding: 0 1.25rem !important;
+      white-space: nowrap !important;
+      display: flex !important;
+      align-items: center !important;
+
+      ::ng-deep .p-button-label {
+        white-space: nowrap !important;
+        flex: none !important;
+      }
 
       @media (max-width: 600px) {
-        padding: 0 1rem !important;
-
-        ::ng-deep .p-button-label {
-          font-size: 0.85rem;
-        }
+        width: 100% !important;
+        justify-content: center !important;
       }
     }
   }

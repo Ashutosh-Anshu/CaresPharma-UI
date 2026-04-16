@@ -1,36 +1,40 @@
-import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
-
-export interface InventoryItem {
-  id: string;
-  name: string;
-  batchNo: string;
-  category: string;
-  stockQty: number;
-  price: number;
-  expiryDate: string;
-  supplier: string;
-}
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable, map } from 'rxjs';
+import { environment } from '../../../../environments/environment';
+import { CatalogMedicine, InventoryItem, AddMedicineRequest, PaginatedResult, GridRequest } from '../../models';
 
 @Injectable({
   providedIn: 'root'
 })
 export class InventoryService {
-  private items: InventoryItem[] = [
-    { id: '1', name: 'Paracetamol 500mg', batchNo: 'B-001', category: 'Tablet', stockQty: 100, price: 10, expiryDate: '2026-12-31', supplier: 'PharmaCorp' },
-    { id: '2', name: 'Amoxicillin 250mg', batchNo: 'B-002', category: 'Capsule', stockQty: 50, price: 50, expiryDate: '2027-05-15', supplier: 'MediLife' },
-    { id: '3', name: 'Vitamin C 500mg', batchNo: 'B-003', category: 'Supplement', stockQty: 200, price: 15, expiryDate: '2028-01-20', supplier: 'HealthPlus' },
-    { id: '4', name: 'Ibuprofen 400mg', batchNo: 'B-004', category: 'Tablet', stockQty: 0, price: 20, expiryDate: '2026-10-10', supplier: 'PharmaCorp' }
-  ];
+  private http = inject(HttpClient);
+  private apiUrl = environment.apiUrl;
 
-  constructor() {}
-
-  getInventory(): Observable<InventoryItem[]> {
-    return of(this.items);
+  getInventory(request: GridRequest, storeId?: string): Observable<PaginatedResult<InventoryItem>> {
+    let url = `${this.apiUrl}/inventory-management/list?pageNumber=${request.pageNumber}&pageSize=${request.pageSize}`;
+    if (request.searchTerm) {
+      url += `&searchTerm=${encodeURIComponent(request.searchTerm)}`;
+    }
+    if (storeId && storeId !== 'all') {
+      url += `&storeId=${storeId}`;
+    }
+    return this.http.get<PaginatedResult<InventoryItem>>(url);
   }
 
-  deleteItem(id: string): Observable<boolean> {
-    this.items = this.items.filter(i => i.id !== id);
-    return of(true);
+  getMedicines(request: GridRequest): Observable<PaginatedResult<CatalogMedicine>> {
+    let url = `${this.apiUrl}/inventory-management/medicine/list?pageNumber=${request.pageNumber}&pageSize=${request.pageSize}`;
+    if (request.searchTerm) {
+      url += `&searchTerm=${encodeURIComponent(request.searchTerm)}`;
+    }
+    return this.http.get<PaginatedResult<CatalogMedicine>>(url);
+  }
+
+  addMedicine(request: AddMedicineRequest): Observable<any> {
+    return this.http.post(`${this.apiUrl}/inventory-management/medicine/add`, request);
+  }
+
+  deleteItem(id: string): Observable<any> {
+    return this.http.delete(`${this.apiUrl}/InventoryManagement/inventory/${id}`);
   }
 }

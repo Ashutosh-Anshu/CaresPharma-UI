@@ -54,6 +54,12 @@ export const AdminSidebarMenuItems: NavMenuItem[] = [
     position: "top",
   },
   {
+    title: "Manage Stores",
+    href: "/manage-stores",
+    icon: "pi pi-shop",
+    position: "top",
+  },
+  {
     title: "Generate Invoice",
     href: "/generate-invoice",
     icon: "pi pi-file-edit",
@@ -61,9 +67,21 @@ export const AdminSidebarMenuItems: NavMenuItem[] = [
   },
   {
     title: "Inventory",
-    href: "/inventory-management",
+    href: "#",
     icon: "pi pi-box",
     position: "top",
+    subItems: [
+      {
+        title: "Current Stock",
+        href: "/inventory-management/current-stock",
+        icon: "pi pi-list",
+      },
+      {
+        title: "Medicine Catalog",
+        href: "/inventory-management/medicine-catalog",
+        icon: "pi pi-book",
+      }
+    ]
   },
   {
     title: "Transactions",

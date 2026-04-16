@@ -266,17 +266,13 @@ export class AuthService {
       return;
     }
 
-    const accessToken = this.getStoredAccessToken();
+    const accessToken  = this.getStoredAccessToken();
     const refreshToken = this.getStoredRefreshToken();
-    const user = this.getStoredUser();
+    const user         = this.getStoredUser();
 
-    if (
-      accessToken &&
-      refreshToken &&
-      user &&
-      !this.isTokenExpired(accessToken)
-    ) {
-      // Set signal SYNCHRONOUSLY before any async pipe can read it
+    if (accessToken && refreshToken && user) {
+      // Keep user authenticated even if access token is expired —
+      // the HTTP interceptor will handle a silent refresh on next API call.
       this.isAuthenticatedSignal.set(true);
       this.authStateSubject.next({
         isAuthenticated: true,

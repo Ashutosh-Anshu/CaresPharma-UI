@@ -24,8 +24,8 @@ import { DialogModule } from 'primeng/dialog';
 import { InputTextarea } from 'primeng/inputtextarea';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
-
-
+import { AutoCompleteModule } from 'primeng/autocomplete';
+import { CalendarModule } from 'primeng/calendar';
 
 @NgModule({
   declarations: [],
@@ -55,7 +55,9 @@ import { ConfirmDialogModule } from 'primeng/confirmdialog';
     DialogModule,
     InputTextarea,
     InputNumberModule,
-    ConfirmDialogModule
+    ConfirmDialogModule,
+    AutoCompleteModule,
+    CalendarModule
   ],
   exports: [
     FormsModule,
@@ -81,7 +83,9 @@ import { ConfirmDialogModule } from 'primeng/confirmdialog';
     DialogModule,
     InputTextarea,
     InputNumberModule,
-    ConfirmDialogModule
+    ConfirmDialogModule,
+    AutoCompleteModule,
+    CalendarModule
   ]
 })
 export class PrimematerialModule { }

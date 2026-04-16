@@ -1,58 +1,297 @@
-<div class="purchases-container">
+<p-toast></p-toast>
+
+<div class="purchases-container animate-fadeIn">
   <div class="header-section flex flex-column md:flex-row md:align-items-center justify-content-between gap-3 mb-5">
     <div class="page-title-area">
       <p class="m-0 text-color-secondary mt-1 font-medium italic opacity-70">Track inward stock deliveries and vendor orders.</p>
     </div>
     
-    <div class="actions flex-column md:flex-row align-items-stretch md:align-items-center gap-2 w-full md:w-auto">
-      <div class="search-input-wrapper w-full md:w-auto">
-        <i class="pi pi-search"></i>
-        <input pInputText type="text" (input)="onFilter($event, dt)" [placeholder]="messages.SEARCH_PLACEHOLDER" class="purchases-search p-inputtext-lg w-full" />
-      </div>
-      <p-button icon="pi pi-cart-plus" label="New Order" severity="info" styleClass="px-3 py-2 shadow-2 white-space-nowrap mob-action-btn w-full md:w-auto"></p-button>
+    <div class="actions flex flex-column md:flex-row align-items-stretch md:align-items-center gap-3 w-full md:w-auto">
+      <app-store-selector 
+        [showAllOption]="true"
+        (selectionChange)="onStoreChange($event)"
+        class="w-full md:w-18rem"
+      ></app-store-selector>
+
+      <app-generic-search
+        [placeholder]="messages.SEARCH_PLACEHOLDER"
+        (search)="onSearch($event)"
+        class="w-full md:w-20rem"
+      ></app-generic-search>
+
+      <p-button 
+        [label]="messages.ADD_ORDER" 
+        icon="pi pi-cart-plus" 
+        severity="info" 
+        (onClick)="openNewOrderDialog()"
+        styleClass="px-4 shadow-2 white-space-nowrap mob-action-btn w-full md:w-auto">
+      </p-button>
     </div>
   </div>
 
-  <div class="card p-2 md:p-4 border-round-3xl shadow-4 surface-card transition-all">
-    <p-table #dt [value]="orders()" [paginator]="true" [rows]="10" [loading]="loading()"
-             responsiveLayout="scroll" [scrollable]="true" scrollHeight="500px" 
-             styleClass="p-datatable-striped p-datatable-gridlines p-datatable-sm"
-             [globalFilterFields]="['orderId','supplier']" dataKey="id">
-      
-      <ng-template pTemplate="header">
-        <tr>
-          <th pSortableColumn="orderId">{{ messages.ORDER_ID }} <p-sortIcon field="orderId"></p-sortIcon></th>
-          <th pSortableColumn="supplier" style="min-width: 200px">{{ messages.SUPPLIER }} <p-sortIcon field="supplier"></p-sortIcon></th>
-          <th pSortableColumn="date">{{ messages.DATE }} <p-sortIcon field="date"></p-sortIcon></th>
-          <th pSortableColumn="amount">{{ messages.AMOUNT }} <p-sortIcon field="amount"></p-sortIcon></th>
-          <th pSortableColumn="status">{{ messages.STATUS }} <p-sortIcon field="status"></p-sortIcon></th>
-          <th class="text-center">{{ messages.ACTIONS }}</th>
-        </tr>
-      </ng-template>
-      
-      <ng-template pTemplate="body" let-order>
-        <tr>
-          <td class="font-bold">{{ order.orderId }}</td>
-          <td>{{ order.supplier }}</td>
-          <td>{{ order.date | date:'mediumDate' }}</td>
-          <td class="font-bold text-primary">{{ order.amount | currency:'INR':'symbol' }}</td>
-          <td>
-            <p-tag [value]="order.status" [severity]="getSeverity(order.status)"></p-tag>
-          </td>
-          <td class="text-center">
-             <div class="flex justify-content-center gap-1">
-                <p-button icon="pi pi-eye" [text]="true" [rounded]="true" severity="info"></p-button>
-                <p-button icon="pi pi-print" [text]="true" [rounded]="true" severity="secondary"></p-button>
-             </div>
-          </td>
-        </tr>
-      </ng-template>
-      
-      <ng-template pTemplate="emptymessage">
-        <tr>
-          <td colspan="6" class="text-center p-4">{{ messages.NO_DATA }}</td>
-        </tr>
-      </ng-template>
-    </p-table>
+  <div class="card p-0 border-round-3xl shadow-8 surface-card overflow-hidden transition-all">
+    <div class="grid-wrapper px-2 pb-2 mt-2">
+      <app-generic-grid #gridRef
+        [data]="orders()"
+        [columns]="columns"
+        [actions]="actions"
+        [rows]="pageSize()"
+        [lazy]="true"
+        [totalRecords]="totalRecords()"
+        [loading]="loading()"
+        (onLazyLoad)="onLazyLoad($event)"
+        (actionExecuted)="onAction($event)"
+        class="purchases-grid"
+      ></app-generic-grid>
+    </div>
   </div>
 </div>
+
+<!-- New Order Dialog (Glassmorphic) -->
+<p-dialog [(visible)]="showNewOrderDialog" [modal]="true" [draggable]="false" [resizable]="false" 
+  [style]="{ width: '1000px', maxWidth: '95vw' }" styleClass="add-medicine-dialog custom-glass-dialog"
+  position="top" [header]="messages.NEW_ORDER_TITLE">
+
+  <div class="medicine-form-container">
+    <form [formGroup]="orderForm" class="py-2">
+      
+      <!-- ── Section 01 · Order Basics ── -->
+      <div class="form-section">
+        <div class="section-label">
+          <span class="section-number">01</span>
+          <span class="section-title">Order Logistics</span>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="field-group">
+            <label class="form-label">{{ messages.STORE_LABEL }} <span class="required-star">*</span></label>
+            <app-store-selector formControlName="storeId"></app-store-selector>
+            <app-form-error [form]="orderForm" controlName="storeId"></app-form-error>
+          </div>
+
+          <div class="field-group">
+            <label class="form-label">{{ messages.SUPPLIER_LABEL }} <span class="required-star">*</span></label>
+            <div class="input-icon-wrapper">
+              <i class="pi pi-truck field-icon"></i>
+              <input pInputText formControlName="supplierName" placeholder="Enter supplier name" class="glass-input" />
+            </div>
+            <app-form-error [form]="orderForm" controlName="supplierName"></app-form-error>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- ── Section 02 · Items ── -->
+      <div class="form-section">
+        <div class="section-label flex justify-content-between align-items-center">
+          <div class="flex align-items-center gap-2">
+            <span class="section-number">02</span>
+            <span class="section-title">{{ messages.ITEMS_LABEL }}</span>
+          </div>
+          <p-button [label]="messages.ADD_ITEM" icon="pi pi-plus" [text]="true" (onClick)="addItem()" size="small"></p-button>
+        </div>
+
+        <div class="items-grid-container mt-2">
+          <!-- Grid Header (Desktop only) -->
+          <div class="items-grid-header hidden md:flex">
+            <div class="col-med">{{ messages.SEARCH_MEDICINE }}</div>
+            <div class="col-qty">{{ messages.QUANTITY }}</div>
+            <div class="col-actions"></div>
+          </div>
+
+          <div formArrayName="items" class="items-list">
+            <div *ngFor="let item of items.controls; let i = index" [formGroupName]="i" 
+              class="item-row animate-fadeIn">
+              
+              <!-- Medicine Search -->
+              <div class="col-med">
+                <label class="mobile-label md:hidden">{{ messages.SEARCH_MEDICINE }}</label>
+                <p-autoComplete 
+                  formControlName="medicine" 
+                  [suggestions]="filteredMedicines()" 
+                  (completeMethod)="searchMedicines($event)"
+                  field="name" 
+                  placeholder="Search medicine..."
+                  styleClass="glass-input-table w-full"
+                  [dropdown]="true"
+                  appendTo="body">
+                  <ng-template let-med pTemplate="item">
+                    <div class="flex flex-column">
+                      <span class="font-bold text-sm">{{ med.name }}</span>
+                      <small class="opacity-60 text-xs">{{ med.manufacturer }} | {{ med.composition }}</small>
+                    </div>
+                  </ng-template>
+                </p-autoComplete>
+              </div>
+
+              <!-- Quantity Selection -->
+              <div class="col-qty">
+                <label class="mobile-label md:hidden">{{ messages.QUANTITY }}</label>
+                <p-inputNumber formControlName="quantity" [showButtons]="true" buttonLayout="horizontal" 
+                  spinnerMode="horizontal" inputId="horizontal" [min]="1" 
+                  incrementButtonIcon="pi pi-plus" decrementButtonIcon="pi pi-minus" 
+                  inputStyleClass="glass-input-table text-center" styleClass="w-full">
+                </p-inputNumber>
+              </div>
+
+              <!-- Remove Action -->
+              <div class="col-actions">
+                <p-button icon="pi pi-trash" [text]="true" severity="danger" 
+                  styleClass="trash-btn"
+                  (onClick)="removeItem(i)" *ngIf="items.length > 1"></p-button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Footer ── -->
+      <div class="dialog-footer">
+        <p-button [label]="commonMessages.CANCEL" [text]="true" severity="secondary" 
+          (onClick)="showNewOrderDialog.set(false)" styleClass="cancel-btn"></p-button>
+          
+        <p-button [label]="messages.PLACE_ORDER" icon="pi pi-check" [loading]="savingOrder()"
+          (onClick)="placeOrder()" styleClass="save-btn" severity="info"></p-button>
+      </div>
+    </form>
+  </div>
+</p-dialog>
+
+<!-- Receive Order Dialog (Premium Stock Entry) -->
+<p-dialog [(visible)]="showReceiveDialog" [modal]="true" [draggable]="false" [resizable]="false" 
+  [style]="{ width: '1100px', maxWidth: '95vw' }" styleClass="receive-order-dialog custom-glass-dialog"
+  position="top" [header]="messages.RECEIVE_TITLE">
+
+  <!-- Header Info Banner -->
+  <div class="order-info-banner mb-5">
+      <div class="info-item">
+        <span class="label opacity-50 text-xs block uppercase font-bold mb-2 tracking-wider">{{ messages.ORDER_ID }}</span>
+        <span class="value font-bold text-xl text-primary">{{ selectedOrder()?.orderNumber }}</span>
+      </div>
+      <div class="info-item">
+        <span class="label opacity-50 text-xs block uppercase font-bold mb-2 tracking-wider">{{ messages.SUPPLIER }}</span>
+        <span class="value font-bold text-lg">{{ selectedOrder()?.supplierName }}</span>
+      </div>
+      <div class="info-item">
+        <span class="label opacity-50 text-xs block uppercase font-bold mb-2 tracking-wider">{{ messages.DATE }}</span>
+        <span class="value font-bold text-lg">{{ selectedOrder()?.orderDate | date:'MMM dd, yyyy' }}</span>
+      </div>
+      <div class="info-item">
+        <span class="label opacity-50 text-xs block uppercase font-bold mb-2 tracking-wider">{{ messages.ORDER_STATUS }}</span>
+        <div class="status-badge-premium px-4 text-xs font-bold uppercase tracking-widest shadow-4 w-fit"
+          [class.status-pending]="selectedOrder()?.status === 'Pending'"
+          [class.status-received]="selectedOrder()?.status === 'Received'">
+          <i class="pi" [class.pi-clock]="selectedOrder()?.status === 'Pending'" [class.pi-check-circle]="selectedOrder()?.status === 'Received'"></i>
+          {{ selectedOrder()?.status }}
+        </div>
+      </div>
+  </div>
+
+  <div class="receive-form-container medicine-form-container">
+    <form [formGroup]="receiveForm" class="py-2">
+      <div formArrayName="receivedItems" class="receive-items-list">
+        <div *ngFor="let item of receivedItems.controls; let i = index" [formGroupName]="i" 
+          class="reception-card mb-5 animate-fadeIn">
+          
+          <!-- Item Header (Grid distributed 4-cols) -->
+          <div class="reception-card-header">
+             <!-- Col 1: Medicine Info -->
+             <div class="flex align-items-center gap-4">
+                <div class="item-circle flex align-items-center justify-content-center">
+                    <span class="item-index-text">{{ i + 1 }}</span>
+                </div>
+                <span class="medicine-name-title font-bold text-xl">{{ item.get('medicineName')?.value }}</span>
+             </div>
+
+             <!-- Col 2: Ordered -->
+             <div class="chip-item text-center">Ordered: <b>{{ item.get('orderedQty')?.value }}</b></div>
+             
+             <!-- Col 3: Received -->
+             <div class="chip-item text-center">Received so far: <b>{{ item.get('receivedQty')?.value }}</b></div>
+
+             <!-- Col 4: Status -->
+             <div class="flex justify-content-end">
+               <div class="pending-status-chip">
+                 <div class="pending-pill" *ngIf="item.get('pendingQty')?.value > 0">
+                    <span class="pulse-dot"></span>
+                    <span class="text-xs font-bold uppercase">{{ messages.PENDING }}: {{ item.get('pendingQty')?.value }}</span>
+                 </div>
+                 <div class="completed-pill" *ngIf="item.get('pendingQty')?.value === 0">
+                    <i class="pi pi-check text-xs"></i>
+                    <span class="text-xs font-bold">COMPLETED</span>
+                 </div>
+               </div>
+             </div>
+          </div>
+
+          <!-- Fields Grid (Matching Add Medicine Logic) -->
+          <div class="reception-card-body">
+            <div class="two-col-grid-reception">
+              <!-- Received Qty (col-1) -->
+              <div class="field-group-custom">
+                <label class="form-label font-bold text-xs">{{ messages.RECEIVED_QTY }} <span class="text-red-500">*</span></label>
+                <p-inputNumber formControlName="newReceivedQty" [min]="0" [max]="item.get('pendingQty')?.value"
+                  placeholder="0" styleClass="reception-input-wrap" [showButtons]="true" buttonLayout="horizontal"
+                  spinnerMode="horizontal" incrementButtonIcon="pi pi-plus" decrementButtonIcon="pi pi-minus">
+                </p-inputNumber>
+              </div>
+
+              <!-- Batch No (col-2) -->
+              <div class="field-group-custom">
+                <label class="form-label font-bold text-xs">{{ messages.BATCH_NO }} <span class="text-red-500">*</span></label>
+                <div class="input-icon-group">
+                  <i class="pi pi-hashtag"></i>
+                  <input pInputText formControlName="batchNo" class="glass-input-table-v2" placeholder="e.g. BTH-9021" />
+                </div>
+              </div>
+
+              <!-- Expiry Date (col-1) -->
+              <div class="field-group-custom">
+                <label class="form-label font-bold text-xs">{{ messages.EXPIRY_DATE }} <span class="text-red-500">*</span></label>
+                <p-calendar formControlName="expiryDate" appendTo="body" 
+                  view="month" dateFormat="mm/yy" [readonlyInput]="true" [showIcon]="true"
+                  styleClass="reception-input-wrap w-full" placeholder="MM/YY">
+                </p-calendar>
+              </div>
+
+              <!-- Rack No (col-2) -->
+              <div class="field-group-custom">
+                <label class="form-label font-bold text-xs">{{ messages.RACK_NO }}</label>
+                <div class="input-icon-group">
+                  <i class="pi pi-map-marker"></i>
+                  <input pInputText formControlName="rackNo" class="glass-input-table-v2" placeholder="e.g. Rack-A/Shelf-2" />
+                </div>
+              </div>
+
+              <!-- Purchase Price (col-1) -->
+              <div class="field-group-custom">
+                <label class="form-label font-bold text-xs">{{ messages.PURCHASE_PRICE }} <span class="text-red-500">*</span></label>
+                <p-inputNumber formControlName="purchasePrice" mode="currency" currency="INR" locale="en-IN"
+                  styleClass="reception-input-wrap w-full" [min]="0" placeholder="₹0.00">
+                </p-inputNumber>
+              </div>
+
+              <!-- Selling Price (col-2) -->
+              <div class="field-group-custom">
+                <label class="form-label font-bold text-xs">{{ messages.SELLING_PRICE }} <span class="text-red-500">*</span></label>
+                <p-inputNumber formControlName="sellingPrice" mode="currency" currency="INR" locale="en-IN"
+                  styleClass="reception-input-wrap w-full" [min]="0" placeholder="₹0.00">
+                </p-inputNumber>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Dialog Footer ── -->
+      <div class="reception-footer flex justify-content-end align-items-center gap-4 py-4 px-2 mt-4">
+        <p-button [label]="commonMessages.CANCEL" [text]="true" severity="secondary" 
+          (onClick)="showReceiveDialog.set(false)" styleClass="cancel-btn-reception"></p-button>
+          
+        <p-button [label]="messages.COMPLETE_ENTRY" icon="pi pi-check-circle" [loading]="savingEntry()"
+          (onClick)="submitReceiveEntry()" styleClass="final-save-btn cyan-btn shadow-6"></p-button>
+      </div>
+    </form>
+  </div>
+</p-dialog>

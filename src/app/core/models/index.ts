@@ -21,3 +21,5 @@ export * from "./payment/payment.model";
 export * from "./invoice/invoice.model";
 export * from "./store/store.model";
 export * from "./chat-support";
+export * from "./purchases/purchase-order.model";
+export * from "./inventory/inventory.model";

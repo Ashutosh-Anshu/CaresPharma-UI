@@ -1,7 +1,8 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PrimematerialModule } from '../../../core/primematerial.module';
 import { GridColumn, GridAction } from '../../../core/models/grid.model';
+import { Table } from 'primeng/table';
 
 @Component({
   selector: 'app-generic-grid',
@@ -11,13 +12,19 @@ import { GridColumn, GridAction } from '../../../core/models/grid.model';
   styleUrl: './generic-grid.component.scss'
 })
 export class GenericGridComponent {
+  @ViewChild('dt') dt!: Table;
+
   @Input() data: any[] = [];
   @Input() columns: GridColumn[] = [];
   @Input() actions: GridAction[] = [];
   @Input() rows: number = 10;
   @Input() showActionLabels: boolean = false;
-
+  @Input() lazy: boolean = false;
+  @Input() totalRecords: number = 0;
+  @Input() loading: boolean = false;
+ 
   @Output() actionExecuted = new EventEmitter<{ id: string, data: any }>();
+  @Output() onLazyLoad = new EventEmitter<any>();
 
   getStatusSeverity(status: any): any {
     if (status === null || status === undefined) return 'info';
@@ -30,6 +37,12 @@ export class GenericGridComponent {
 
   onActionClick(id: string, data: any) {
     this.actionExecuted.emit({ id, data });
+  }
+
+  resetPaginator(): void {
+    if (this.dt) {
+      this.dt.first = 0;
+    }
   }
 }
 
