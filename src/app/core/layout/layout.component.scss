@@ -66,42 +66,69 @@
 // WHATSAPP FLOATING BUTTON (Global Unauthenticated)
 // ==========================================
 .whatsapp-float-btn {
-  position: fixed;
-  bottom: clamp(20px, 4vw, 40px);
-  right: clamp(20px, 4vw, 40px);
-  width: clamp(50px, 6vw, 65px);
-  height: clamp(50px, 6vw, 65px);
-  background-color: #00BCD4; // Changed to match CaresPharma Theme
-  color: #FFF;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: clamp(1.8rem, 2.5vw, 2.5rem);
-  box-shadow: 0 10px 25px -5px rgba(0, 188, 212, 0.5);
-  z-index: 1000;
-  text-decoration: none;
-  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    position: fixed;
+    bottom: clamp(20px, 4vw, 40px);
+    right: clamp(20px, 4vw, 40px);
+    width: clamp(50px, 6vw, 65px);
+    height: clamp(50px, 6vw, 65px);
 
-  i { position: relative; z-index: 2; display: flex; align-items: center; }
+    background-color: #25D366 !important; // exact WhatsApp green
+    color: #ffffff !important;
 
-  &:hover {
-    transform: translateY(-5px) scale(1.05);
-    background-color: #00ACC1; // Darker cyan for hover
-    box-shadow: 0 15px 35px -5px rgba(0, 188, 212, 0.6);
-  }
-
-  .pulse-ring {
-    position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background-color: #00BCD4;
     border-radius: 50%;
-    z-index: 1;
-    animation: wa-pulse 2s infinite ease-out;
-  }
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: clamp(1.8rem, 2.5vw, 2.5rem);
+    text-decoration: none;
+    z-index: 1000;
+
+    box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    i {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+    }
+
+    // 🔥 ALL STATES SAME COLOR (NO CHANGE)
+    &:hover,
+    &:focus,
+    &:active,
+    &:visited {
+        background-color: #25D366 !important; // same color
+        color: #ffffff !important;
+
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 15px 35px rgba(37, 211, 102, 0.5);
+
+        outline: none;
+    }
+
+    .pulse-ring {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #25D366;
+        border-radius: 50%;
+        z-index: 1;
+        animation: wa-pulse 2s infinite ease-out;
+    }
 }
 
 @keyframes wa-pulse {
-  0% { transform: scale(1); opacity: 0.8; }
-  100% { transform: scale(1.5); opacity: 0; }
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
 }
