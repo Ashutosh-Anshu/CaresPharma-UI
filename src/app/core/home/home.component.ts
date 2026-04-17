@@ -1,4 +1,7 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { fromEvent } from 'rxjs';
+import { debounceTime, filter, map } from 'rxjs/operators';
 import { Router, ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -24,31 +27,62 @@ import { BookDemoSidebarComponent } from '../../shared/components/book-demo-side
   styleUrls: ['./home.component.scss']
 })
 export class HomeComponent implements OnInit {
-  mobileMenuOpen = false;
   private subscriptionPlanService = inject(SubscriptionPlanService);
   private router = inject(Router);
+  private activatedRoute = inject(ActivatedRoute);
   public themeService = inject(ThemeService);
 
+  // Signals for state
   showFeaturePopup = false;
-  showBookDemoSidebar = false;
+  showBookDemoSidebar = signal(false);
+  private hasAutoOpened = false;
 
+  mobileMenuOpen = false;
   pricingPlans: any[] = [];
   isLoading = true;
 
+  constructor() {
+    // 💡 Reactive Scroll Trigger: Detect 2-second pause after scrolling past threshold
+    fromEvent(window, 'scroll').pipe(
+      takeUntilDestroyed(),
+      map(() => window.pageYOffset || document.documentElement.scrollTop),
+      filter(pos => pos > 400 && !this.hasAutoOpened),
+      debounceTime(2000)
+    ).subscribe(() => {
+      if (!this.showBookDemoSidebar()) {
+        this.showBookDemoSidebar.set(true);
+        this.hasAutoOpened = true;
+      }
+    });
+  }
+
+  ngOnInit() {
+    this.loadPlans();
+    
+    this.router.events.subscribe(() => {
+      if (this.router.url.includes('/services')) {
+        this.scrollToSection('services');
+      } else if (this.router.url.includes('/about')) {
+        this.scrollToSection('about');
+      }
+    });
+
+    if (this.router.url.includes('/services')) {
+      setTimeout(() => this.scrollToSection('services'), 500);
+    } else if (this.router.url.includes('/about')) {
+      setTimeout(() => this.scrollToSection('about'), 500);
+    }
+  }
 
   loadPlans() {
     this.isLoading = true;
     this.subscriptionPlanService.getSubscriptionPlans().subscribe({
       next: (res) => {
         if (res.succeeded && res.data) {
-          // Mapping dynamic API data to the format used in our template
           this.pricingPlans = res.data.map(p => {
             let badgeText = '';
-            if (p.type === SubscriptionPlanType.Standard) {
-              badgeText = 'Most Popular';
-            } else if (p.type === SubscriptionPlanType.Premium) {
-              badgeText = 'Premium';
-            }
+            if (p.type === SubscriptionPlanType.Standard) badgeText = 'Most Popular';
+            else if (p.type === SubscriptionPlanType.Premium) badgeText = 'Premium';
 
             return {
               ...p,
@@ -62,7 +96,7 @@ export class HomeComponent implements OnInit {
         this.isLoading = false;
       },
       error: (err) => {
-        console.error('Error fetching plans for home:', err);
+        console.error('Error fetching plans:', err);
         this.isLoading = false;
       }
     });
@@ -80,59 +114,32 @@ export class HomeComponent implements OnInit {
     });
   }
 
+  scrollToSection(id: string) {
+    const element = document.getElementById(id);
+    if (element) element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  toggleMobileMenu() {
+    this.mobileMenuOpen = !this.mobileMenuOpen;
+  }
+
+  onFeatureClick() {
+    this.showFeaturePopup = true;
+  }
+
   menuItems: MenuItem[] = [
-    {
-      label: 'Home',
-      icon: 'pi pi-home',
-      routerLink: ['/']
-    },
-    {
-      label: 'Features',
-      icon: 'pi pi-star',
-      routerLink: ['/features']
-    },
-    {
-      label: 'Pricing',
-      icon: 'pi pi-dollar',
-      routerLink: ['/pricing']
-    },
-    {
-      label: 'About',
-      icon: 'pi pi-info-circle',
-      routerLink: ['/about']
-    },
-    {
-      label: 'Contact',
-      icon: 'pi pi-envelope',
-      routerLink: ['/contact']
-    }
+    { label: 'Home', icon: 'pi pi-home', routerLink: ['/'] },
+    { label: 'Features', icon: 'pi pi-star', routerLink: ['/features'] },
+    { label: 'Pricing', icon: 'pi pi-dollar', routerLink: ['/pricing'] },
+    { label: 'About', icon: 'pi pi-info-circle', routerLink: ['/about'] },
+    { label: 'Contact', icon: 'pi pi-envelope', routerLink: ['/contact'] }
   ];
 
   features = [
-    {
-      title: 'Smart Inventory',
-      description: 'Track stock levels, expiry dates, and reorder points with automated AI-driven alerts.',
-      icon: 'pi pi-box',
-      color: '#19B6E6'
-    },
-    {
-      title: 'Professional Billing',
-      description: 'Generate GST-compliant invoices and manage customer payments effortlessly with digital receipts.',
-      icon: 'pi pi-file-edit',
-      color: '#10B981'
-    },
-    {
-      title: 'Insightful Analytics',
-      description: 'Gain deep insights into your sales, expenses, and profit margins with beautiful visual reports.',
-      icon: 'pi pi-chart-bar',
-      color: '#FFD54F'
-    },
-    {
-      title: 'Omnichannel Sales',
-      description: 'Manage your physical store and online presence from a single, unified healthcare dashboard.',
-      icon: 'pi pi-shopping-cart',
-      color: '#818CF8'
-    }
+    { title: 'Smart Inventory', description: 'Track stock levels, expiry dates, and reorder points.', icon: 'pi pi-box', color: '#19B6E6' },
+    { title: 'Professional Billing', description: 'Generate GST-compliant invoices and manage payments.', icon: 'pi pi-file-edit', color: '#10B981' },
+    { title: 'Insightful Analytics', description: 'Gain deep insights into sales and profit margins.', icon: 'pi pi-chart-bar', color: '#FFD54F' },
+    { title: 'Omnichannel Sales', description: 'Manage physical store and online presence unified.', icon: 'pi pi-shopping-cart', color: '#818CF8' }
   ];
 
   clients = [
@@ -170,44 +177,4 @@ export class HomeComponent implements OnInit {
       points: ['Sales Prediction', 'Profit Analysis', 'Regulatory Reports']
     }
   ];
-
-  bannerQuote = "Empower Your Healthcare Business with Smart Digital Solutions";
-  bannerSubtext = "The all-in-one management platform designed for pharmacies, clinics, and medical stores to scale their operations with ease.";
-
-  private activatedRoute = inject(ActivatedRoute);
-
-  ngOnInit() {
-    this.loadPlans();
-    
-    // Listen to route changes to handle scrolling to services or about
-    this.router.events.subscribe((event) => {
-      if (this.router.url.includes('/services')) {
-        this.scrollToSection('services');
-      } else if (this.router.url.includes('/about')) {
-        this.scrollToSection('about');
-      }
-    });
-
-    // Initial check
-    if (this.router.url.includes('/services')) {
-      setTimeout(() => this.scrollToSection('services'), 500);
-    } else if (this.router.url.includes('/about')) {
-      setTimeout(() => this.scrollToSection('about'), 500);
-    }
-  }
-
-  scrollToSection(id: string) {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-
-  toggleMobileMenu() {
-    this.mobileMenuOpen = !this.mobileMenuOpen;
-  }
-
-  onFeatureClick() {
-    this.showFeaturePopup = true;
-  }
 }
